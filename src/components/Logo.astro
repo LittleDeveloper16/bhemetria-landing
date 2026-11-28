@@ -1,0 +1,66 @@
+---
+/**
+ * Brand masthead mark + wordmark.
+ * The mark is a set of strata bars: a compact reference to layered data.
+ */
+interface Props {
+  size?: 'sm' | 'md' | 'lg';
+  linked?: boolean;
+  class?: string;
+  onDark?: boolean;
+}
+
+const { size = 'md', linked = true, class: className = '', onDark = false } = Astro.props;
+
+const markSize = { sm: 24, md: 30, lg: 40 }[size];
+const wordSize = {
+  sm: 'text-[0.95rem]',
+  md: 'text-[1.05rem]',
+  lg: 'text-[1.6rem]',
+}[size];
+const tagSize = { sm: 'text-[0.5625rem]', md: 'text-[0.55rem]', lg: 'text-[0.65rem]' }[size];
+const Tag = linked ? 'a' : 'div';
+---
+
+<Tag
+  {...(linked ? { href: '/' } : {})}
+  class:list={[
+    'group inline-flex items-center gap-2.5 leading-none',
+    linked && 'transition-opacity hover:opacity-80',
+    className,
+  ]}
+  aria-label={linked ? 'BHEMETRIA Research — home' : undefined}
+>
+  <svg
+    width={markSize}
+    height={markSize}
+    viewBox="0 0 32 32"
+    fill="none"
+    aria-hidden="true"
+    class="shrink-0"
+  >
+    <rect x="0.5" y="0.5" width="31" height="31" fill={onDark ? '#F5F3EA' : '#0B241A'}></rect>
+    <g fill={onDark ? '#0B241A' : '#F5F3EA'}>
+      <rect x="7" y="8" width="14" height="2.2"></rect>
+      <rect x="7" y="13" width="18" height="2.2"></rect>
+      <rect x="7" y="18" width="10" height="2.2"></rect>
+      <rect x="7" y="23" width="12" height="2.2" fill={onDark ? '#9A5F26' : '#CDEA6E'}></rect>
+    </g>
+  </svg>
+  <span class="flex flex-col gap-1">
+    <span
+      class:list={[
+        'font-display font-[650] tracking-[-0.02em]',
+        wordSize,
+        onDark ? 'text-paper' : 'text-ink',
+      ]}
+    >BHEMETRIA</span>
+    <span
+      class:list={[
+        'mono uppercase tracking-[0.28em]',
+        tagSize,
+        onDark ? 'text-sage-400' : 'text-muted',
+      ]}
+    >Research</span>
+  </span>
+</Tag>

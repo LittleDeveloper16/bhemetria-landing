@@ -1,0 +1,319 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import SectionHead from '../components/SectionHead.astro';
+import IntegrityNote from '../components/IntegrityNote.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ArrowLink from '../components/ArrowLink.astro';
+import { SDG_ALIGNMENT, SUSTAINABILITY_CLAIMS } from '../data/content';
+
+const loop = [
+  {
+    id: '01',
+    title: 'Feedstock',
+    question: 'Where does it come from, and what else could use it?',
+    status: 'Sourcing record pending',
+  },
+  {
+    id: '02',
+    title: 'Processing',
+    question: 'What energy, water and reagents does each step require?',
+    status: 'Energy data pending',
+  },
+  {
+    id: '03',
+    title: 'Use',
+    question: 'What performance is delivered per kilogram, under stated conditions?',
+    status: 'Performance pending',
+  },
+  {
+    id: '04',
+    title: 'Recovery',
+    question: 'Can it be regenerated, how often, and with what loss?',
+    status: 'Cycles pending',
+  },
+  {
+    id: '05',
+    title: 'End of life',
+    question: 'Is there a documented route that is not landfill?',
+    status: 'Route unknown',
+  },
+];
+
+const claimTests = [
+  {
+    id: '01',
+    title: 'Measured',
+    body: 'A number exists, from this process, with a method and an uncertainty.',
+  },
+  {
+    id: '02',
+    title: 'Compared',
+    body: 'It is set against a defined functional unit and a named alternative.',
+  },
+  {
+    id: '03',
+    title: 'Reviewed',
+    body: 'Someone independent has checked the boundary and the arithmetic.',
+  },
+];
+
+const principles = [
+  {
+    title: 'Keep the material in use',
+    body: 'Regeneration is designed in, not offered as an afterthought. The number of viable cycles is a result to measure, not a promise to make.',
+  },
+  {
+    title: 'Count the hidden inputs',
+    body: 'Washing, drying, milling and transport are part of the process footprint. A low-cost feedstock does not guarantee a low-impact process.',
+  },
+  {
+    title: 'Avoid problem shifting',
+    body: 'Removing a contaminant from water creates a loaded material. The destination of that material belongs in the design brief.',
+  },
+  {
+    title: 'Separate ambition from achievement',
+    body: 'SDG alignment describes intent. It is not evidence of impact, and this dossier does not present it as such.',
+  },
+];
+---
+
+<BaseLayout
+  title="Sustainability"
+  description="Sustainability as a design constraint: circularity questions, SDG alignment under assessment and a claim register with no unsubstantiated green claims."
+>
+  <PageHero
+    index="06"
+    kicker="Sustainability"
+    title="Sustainability is a design constraint, not a final paragraph."
+    lead="A water material can create a second waste problem. This page records the lifecycle questions the project must answer, and keeps every green claim in an explicit not-yet state."
+    status="pending"
+    statusLabel="0 green claims substantiated"
+    meta={[
+      { label: 'LCA', value: 'Not started' },
+      { label: 'Circularity', value: 'Open question' },
+      { label: 'SDG alignment', value: 'Under assessment' },
+      { label: 'Green claims', value: '0 substantiated' },
+    ]}
+  >
+    <div slot="actions" class="mt-8 flex flex-wrap gap-3">
+      <a href="#claims" class="btn btn-primary">Claim register <Icon name="arrow-down" size={14} /></a>
+      <a href="/product/" class="btn btn-ghost">Product boundaries</a>
+    </div>
+    <div slot="aside" class="mt-6">
+      <IntegrityNote title="No green claim" variant="warning" compact>
+        Nothing on this page asserts a carbon, water, waste or circularity benefit. Alignment
+        and intent are labelled as such.
+      </IntegrityNote>
+    </div>
+  </PageHero>
+
+  <!-- CLAIM FILTER -->
+  <section class="border-b border-line">
+    <div class="shell py-16 md:py-24">
+      <SectionHead
+        index="01"
+        kicker="The test"
+        title="Three questions before any environmental claim."
+        lead="A sustainability statement is only as good as the boundary behind it. These are the conditions this dossier applies to its own language."
+      />
+
+      <div class="mt-12 grid gap-px border border-line bg-line md:grid-cols-3">
+        {
+          claimTests.map((test) => (
+            <div class="bg-paper-raised p-6 md:p-7">
+              <div class="flex items-center justify-between">
+                <span class="mono text-[0.625rem] text-forest-600">{test.id}</span>
+                <span class="flex h-5 w-5 items-center justify-center border border-line text-muted">
+                  <Icon name="clock" size={12} />
+                </span>
+              </div>
+              <h3 class="mt-6 font-display text-[1.15rem] font-medium tracking-[-0.02em] text-ink">{test.title}</h3>
+              <p class="mt-2 text-[0.875rem] leading-relaxed text-ink-soft">{test.body}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <p class="mt-5 flex items-start gap-2 font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.06em] text-pending">
+        <Icon name="alert" size={12} class="mt-0.5 shrink-0" />
+        At present, no environmental claim in this dossier passes all three tests.
+      </p>
+    </div>
+  </section>
+
+  <!-- LIFECYCLE LOOP -->
+  <section class="on-dark border-b border-forest-950 bg-forest-900 text-paper">
+    <div class="shell py-16 md:py-24">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <p class="kicker !text-lime-300">02 / Lifecycle</p>
+          <h2 class="h2 mt-5 max-w-[15ch] text-paper">The loop is a set of open questions.</h2>
+          <p class="mt-5 max-w-[40ch] text-[0.9375rem] leading-relaxed text-sage-300">
+            A cradle-to-grave assessment has not been commissioned. Until it is, the stages
+            below are the boundary of what must eventually be measured.
+          </p>
+          <div class="mt-8 flex items-center gap-3 border border-paper/15 bg-forest-950/40 px-4 py-3">
+            <span class="dot bg-lime-300"></span>
+            <span class="font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-sage-300">
+              LCA boundary — undefined
+            </span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="plate border-paper/15 bg-forest-950/40 p-5 sm:p-6">
+            <p class="mb-5 flex items-center justify-between gap-4 border-b border-paper/15 pb-3 font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-sage-400">
+              <span>Scheme 02 · material lifecycle</span>
+              <span class="text-lime-300">Open</span>
+            </p>
+
+            <ol class="grid gap-0 sm:grid-cols-5">
+              {
+                loop.map((stage, i) => (
+                  <li class="relative border-l border-paper/20 pb-6 pl-4 last:pb-0 sm:border-l-0 sm:border-t sm:pb-0 sm:pl-0 sm:pt-4 sm:pr-3">
+                    <span class="absolute -left-[3px] top-0 h-1.5 w-1.5 bg-lime-300 sm:-top-[3px] sm:left-0" aria-hidden="true" />
+                    <p class="mono text-[0.5625rem] text-lime-300">{stage.id}</p>
+                    <h3 class="mt-1.5 font-display text-[0.95rem] font-medium text-paper">{stage.title}</h3>
+                    <p class="mt-1 text-[0.75rem] leading-relaxed text-sage-300">{stage.question}</p>
+                    <p class="mt-2 font-mono text-[0.5625rem] uppercase tracking-[0.05em] text-sage-500">{stage.status}</p>
+                    {i < loop.length - 1 && (
+                      <span class="absolute -right-2 top-[-1.35rem] hidden text-paper/25 sm:block" aria-hidden="true">
+                        <Icon name="arrow-right" size={14} />
+                      </span>
+                    )}
+                  </li>
+                ))
+              }
+            </ol>
+
+            <div class="mt-6 flex items-center gap-3 border-t border-paper/15 pt-4">
+              <Icon name="repeat" size={14} class="text-lime-300" />
+              <p class="font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.06em] text-sage-400">
+                Return path · regeneration and recovery — not yet demonstrated
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SDG -->
+  <section class="border-b border-line">
+    <div class="shell py-16 md:py-24">
+      <SectionHead
+        index="03"
+        kicker="SDG alignment"
+        title="Aligned in ambition. Unproven in impact."
+        lead="The Sustainable Development Goals frame the problem. They do not certify a solution, and this dossier does not use them as evidence."
+      />
+
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {
+          SDG_ALIGNMENT.map((sdg) => (
+            <article class="flex flex-col border-t-2 border-forest-700 bg-paper-raised p-6">
+              <div class="flex items-start justify-between gap-4">
+                <span class="font-mono text-[0.6875rem] uppercase tracking-[0.08em] text-forest-700">{sdg.code}</span>
+                <span class="font-mono text-[0.5625rem] uppercase tracking-[0.06em] text-pending">{sdg.status}</span>
+              </div>
+              <h3 class="mt-5 font-display text-[1.1rem] font-medium leading-snug tracking-[-0.02em] text-ink">{sdg.title}</h3>
+              <p class="mt-3 flex-1 text-[0.8125rem] leading-relaxed text-ink-soft">{sdg.body}</p>
+              <div class="mt-5 border-t border-line pt-3">
+                <p class="font-mono text-[0.5625rem] uppercase tracking-[0.06em] text-muted">No impact claim</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CLAIM REGISTER -->
+  <section id="claims" class="scroll-mt-24 border-b border-line bg-paper-raised/60">
+    <div class="shell py-16 md:py-24">
+      <SectionHead
+        index="04"
+        kicker="Claim register"
+        title="Every green claim, with its missing evidence attached."
+        lead="This register is the antidote to a sustainability page that sounds good and proves nothing. Each row names the study that would be required."
+      />
+
+      <div class="mt-10 overflow-x-auto border border-line bg-paper">
+        <table class="w-full min-w-[50rem] border-collapse text-left">
+          <caption class="sr-only">Sustainability claim register</caption>
+          <thead>
+            <tr class="bg-paper-deep/60">
+              <th scope="col" class="px-4 py-3 font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-muted">Claim</th>
+              <th scope="col" class="px-4 py-3 font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-muted">What would have to be shown</th>
+              <th scope="col" class="px-4 py-3 font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-muted">Evidence route</th>
+              <th scope="col" class="px-4 py-3 font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-muted">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              SUSTAINABILITY_CLAIMS.map((row) => (
+                <tr class="border-t border-line align-top">
+                  <th scope="row" class="px-4 py-4 font-display text-[0.9375rem] font-medium text-ink">{row.parameter}</th>
+                  <td class="px-4 py-4 text-[0.8125rem] leading-relaxed text-ink-soft">{row.intent}</td>
+                  <td class="px-4 py-4 text-[0.8125rem] leading-relaxed text-ink-soft">{row.evidence}</td>
+                  <td class="whitespace-nowrap px-4 py-4 font-mono text-[0.5625rem] uppercase tracking-[0.06em] text-pending">{row.status}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-6 grid gap-6 md:grid-cols-2">
+        <IntegrityNote title="No offset arithmetic" variant="warning">
+          Avoided emissions, avoided waste and hypothetical savings are not counted as
+          benefits. Only measured performance inside a declared boundary will be reported.
+        </IntegrityNote>
+        <IntegrityNote title="No SDG badge-shopping">
+          Goal icons are not used as decoration. The alignment cards name a goal, a boundary
+          and a status — no logo parade.
+        </IntegrityNote>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section class="border-b border-line">
+    <div class="shell py-16 md:py-24">
+      <SectionHead
+        index="05"
+        kicker="Design principles"
+        title="Four constraints for a material that has to disappear well."
+        lead="These are commitments to how the material will be evaluated. They are not claims that the current concept already meets them."
+      />
+
+      <div class="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2">
+        {
+          principles.map((item, i) => (
+            <div class="border-t border-line pt-5">
+              <div class="flex items-baseline gap-3">
+                <span class="mono text-[0.5625rem] text-muted">{String(i + 1).padStart(2, '0')}</span>
+                <h3 class="font-display text-[1.05rem] font-medium tracking-[-0.02em] text-ink">{item.title}</h3>
+              </div>
+              <p class="mt-2 pl-7 text-[0.875rem] leading-relaxed text-ink-soft">{item.body}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-line pt-6">
+        <ArrowLink label="See the product boundaries" href="/product/" />
+        <ArrowLink label="Read the integrity rules" href="/methodology/#integrity" />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="A sustainability page that refuses to grade itself."
+    body="The claim register stays open until the evidence closes it. That is the standard the rest of the dossier is held to as well."
+    primary={{ label: 'Review the evidence register', href: '/research/' }}
+    secondary={{ label: 'About the team', href: '/about/' }}
+  />
+</BaseLayout>

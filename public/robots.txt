@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO: replace with the production custom subdomain (must match astro.config.mjs)
+Sitemap: https://research.bhemetria.example/sitemap-index.xml

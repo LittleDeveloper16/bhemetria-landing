@@ -1,0 +1,340 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import SectionHead from '../components/SectionHead.astro';
+import IntegrityNote from '../components/IntegrityNote.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ArrowLink from '../components/ArrowLink.astro';
+import StatusChip from '../components/StatusChip.astro';
+import { PRODUCT_BOUNDARIES, PRODUCT_TARGETS, PROCESS_TRAIN } from '../data/content';
+
+const gates = [
+  {
+    id: 'G1',
+    title: 'Material definition',
+    body: 'Feedstock, processing route and batch record fixed and documented.',
+    status: 'Open',
+  },
+  {
+    id: 'G2',
+    title: 'Bench performance',
+    body: 'Replicated tests under stated conditions, with uncertainty reported.',
+    status: 'Open',
+  },
+  {
+    id: 'G3',
+    title: 'Pilot behaviour',
+    body: 'Flow, regeneration and material integrity demonstrated outside a beaker.',
+    status: 'Open',
+  },
+  {
+    id: 'G4',
+    title: 'Independent validation',
+    body: 'External review of data, method and any safety claim.',
+    status: 'Open',
+  },
+];
+
+const scope = [
+  { label: 'Bench-scale material research', status: 'In scope' },
+  { label: 'Analytical characterisation', status: 'In scope' },
+  { label: 'Method and data documentation', status: 'In scope' },
+  { label: 'Drinking-water supply or safety', status: 'Out of scope' },
+  { label: 'Household or municipal deployment', status: 'Out of scope' },
+  { label: 'Commercial specifications', status: 'Out of scope' },
+];
+---
+
+<BaseLayout
+  title="Product concept"
+  description="A material-first water treatment concept in development. Design targets, intended use and boundaries, stated without unverified performance claims."
+>
+  <PageHero
+    index="02"
+    kicker="Product concept"
+    title="A material-first treatment concept, stated with its limits."
+    lead="BHEMETRIA is developing a porous adsorbent for water treatment. It is not a product yet. This page defines what is proposed, what would count as evidence, and where the boundary currently sits."
+    status="pending"
+    statusLabel="Concept — not validated"
+    meta={[
+      { label: 'Programme', value: 'I2ASPO 2026' },
+      { label: 'Stage', value: 'Bench concept' },
+      { label: 'Verified data', value: '0 plates' },
+      { label: 'Performance spec', value: 'None published' },
+    ]}
+  >
+    <div slot="actions" class="mt-8 flex flex-wrap items-center gap-3">
+      <a href="/technology/" class="btn btn-primary">Technology behind it <Icon name="arrow-right" size={14} /></a>
+      <a href="/research/" class="btn btn-ghost">Current evidence</a>
+    </div>
+    <div slot="aside" class="mt-6">
+      <IntegrityNote title="Read this first" compact>
+        No capacity, efficiency, cost or safety figure appears on this page. Where a number
+        would normally sit, the evidence requirement is shown instead.
+      </IntegrityNote>
+    </div>
+  </PageHero>
+
+  <!-- DEFINITION -->
+  <section class="border-b border-line">
+    <div class="shell py-16 md:py-24">
+      <SectionHead
+        index="01"
+        kicker="Definition"
+        title="A concept with edges, not a pitch with adjectives."
+        lead="The boundary between research stage and product claim is part of the design. It is written here so that judges, collaborators and future users can hold the project to it."
+      />
+
+      <div class="mt-12 grid gap-px border border-line bg-line md:grid-cols-3">
+        <div class="bg-paper-raised p-6 md:p-7">
+          <p class="flex items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-forest-700">
+            <Icon name="check" size={13} /> What it is
+          </p>
+          <ul class="mt-5 space-y-3.5">
+            {
+              PRODUCT_BOUNDARIES.is.map((item) => (
+                <li class="flex gap-3 text-[0.875rem] leading-relaxed text-ink-soft">
+                  <span class="mt-[0.55rem] h-px w-3 shrink-0 bg-forest-600" aria-hidden="true" />
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="bg-paper-raised p-6 md:p-7">
+          <p class="flex items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-pending">
+            <Icon name="close" size={13} /> What it is not
+          </p>
+          <ul class="mt-5 space-y-3.5">
+            {
+              PRODUCT_BOUNDARIES.isNot.map((item) => (
+                <li class="flex gap-3 text-[0.875rem] leading-relaxed text-ink-soft">
+                  <span class="mt-[0.55rem] h-px w-3 shrink-0 bg-pending/60" aria-hidden="true" />
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="bg-forest-900 p-6 text-paper md:p-7">
+          <p class="flex items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-lime-300">
+            <Icon name="clock" size={13} /> Where it stands
+          </p>
+          <ul class="mt-5 space-y-3.5">
+            {
+              PRODUCT_BOUNDARIES.stage.map((item) => (
+                <li class="flex gap-3 text-[0.875rem] leading-relaxed text-sage-200">
+                  <span class="mt-[0.55rem] h-px w-3 shrink-0 bg-lime-300/70" aria-hidden="true" />
+                  {item}
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-6 border-t border-paper/15 pt-4 font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.07em] text-sage-400">
+            Last reviewed at site build. Status changes require a data review, not a copy edit.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEMATIC -->
+  <section class="border-b border-line bg-paper-raised/60">
+    <div class="shell py-16 md:py-24">
+      <SectionHead
+        index="02"
+        kicker="Concept schematic"
+        title="A proposed train, not a validated process."
+        lead="The material would sit inside a wider treatment train. Every unit operation here is a placeholder for a decision that depends on feed water and verified bench results."
+      />
+
+      <div class="mt-12 plate p-5 sm:p-8">
+        <div class="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4">
+          <p class="font-mono text-[0.625rem] uppercase tracking-[0.1em] text-muted">
+            Scheme 01 · indicative process train
+          </p>
+          <StatusChip status="pending" label="Not validated" />
+        </div>
+
+        <ol class="grid gap-4 md:grid-cols-5 md:gap-0">
+          {
+            PROCESS_TRAIN.map((node, i) => (
+              <li class="relative md:pr-6">
+                <div class="flex items-center gap-3 md:block">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center border border-forest-700/30 bg-sage-200/40 font-mono text-[0.625rem] text-forest-700 md:mb-4">
+                    {node.id}
+                  </span>
+                  <span class="h-px flex-1 bg-line md:hidden" aria-hidden="true" />
+                </div>
+                <h3 class="font-display text-[1rem] font-semibold tracking-[-0.02em] text-ink">{node.name}</h3>
+                <p class="mt-2 text-[0.75rem] leading-relaxed text-muted">{node.note}</p>
+                {i < PROCESS_TRAIN.length - 1 && (
+                  <span class="absolute right-1 top-4 hidden text-line-strong md:block" aria-hidden="true">
+                    <Icon name="arrow-right" size={14} />
+                  </span>
+                )}
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="mt-8 flex flex-col gap-3 border-t border-line pt-5 sm:flex-row sm:items-start sm:justify-between">
+          <p class="flex items-start gap-2 font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.06em] text-muted">
+            <Icon name="info" size={12} class="mt-0.5 shrink-0" />
+            Dashed boundaries in the final scheme will mark unverified unit operations.
+          </p>
+          <p class="font-mono text-[0.5625rem] uppercase tracking-[0.06em] text-forest-700">
+            Material contact is the research focus
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARGETS -->
+  <section class="border-b border-line">
+    <div class="shell py-16 md:py-24">
+      <SectionHead
+        index="03"
+        kicker="Design targets"
+        title="Targets without numbers, until the numbers exist."
+        lead="A specification is a promise made to a user. These rows record what the team intends to measure, and what evidence would settle each one."
+      />
+
+      <div class="mt-10 overflow-x-auto border border-line">
+        <table class="w-full min-w-[46rem] border-collapse text-left">
+          <caption class="sr-only">Product concept design targets and their evidence status</caption>
+          <thead>
+            <tr class="bg-paper-deep/60">
+              <th scope="col" class="px-4 py-3 font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-muted">Parameter</th>
+              <th scope="col" class="px-4 py-3 font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-muted">Design intent</th>
+              <th scope="col" class="px-4 py-3 font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-muted">Evidence required</th>
+              <th scope="col" class="px-4 py-3 font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-muted">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              PRODUCT_TARGETS.map((row) => (
+                <tr class="border-t border-line align-top">
+                  <th scope="row" class="px-4 py-4 font-display text-[0.9375rem] font-medium tracking-[-0.01em] text-ink">
+                    {row.parameter}
+                  </th>
+                  <td class="px-4 py-4 text-[0.8125rem] leading-relaxed text-ink-soft">{row.intent}</td>
+                  <td class="px-4 py-4 text-[0.8125rem] leading-relaxed text-ink-soft">{row.evidence}</td>
+                  <td class="whitespace-nowrap px-4 py-4">
+                    <span class="inline-flex items-center gap-1.5 font-mono text-[0.5625rem] uppercase tracking-[0.06em] text-pending">
+                      <span class="dot bg-pending"></span>
+                      {row.status}
+                    </span>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-5">
+        <IntegrityNote title="No specification exists yet" compact>
+          If a number is required for a submission or partnership discussion, it must come
+          from the corresponding test — not from this table.
+        </IntegrityNote>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCOPE -->
+  <section class="border-b border-line bg-forest-900 text-paper on-dark">
+    <div class="shell py-16 md:py-24">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <p class="kicker !text-lime-300">04 / Intended use</p>
+          <h2 class="h2 mt-5 max-w-[16ch] text-paper">The boundary is part of the product.</h2>
+          <p class="mt-5 max-w-[38ch] text-[0.9375rem] leading-relaxed text-sage-300">
+            A treatment material can be useful long before it is a safe drinking-water
+            solution. Being explicit about scope protects users and keeps the research
+            honest.
+          </p>
+          <div class="mt-8">
+            <ArrowLink label="Sustainability boundaries" href="/sustainability/" onDark />
+          </div>
+        </div>
+
+        <div class="md:col-span-7">
+          <ul class="divide-y divide-paper/15 border-y border-paper/15">
+            {
+              scope.map((item) => (
+                <li class="flex items-center justify-between gap-6 py-4">
+                  <span class="text-[0.9375rem] text-sage-200">{item.label}</span>
+                  <span
+                    class:list={[
+                      'shrink-0 font-mono text-[0.5625rem] uppercase tracking-[0.08em]',
+                      item.status === 'In scope' ? 'text-lime-300' : 'text-sage-500',
+                    ]}
+                  >
+                    {item.status}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-5 flex items-start gap-2.5 font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.07em] text-sage-400">
+            <Icon name="shield" size={14} class="mt-0.5 shrink-0 text-lime-300" />
+            No drinking-water safety claim is made anywhere in this dossier.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GATES -->
+  <section id="gates" class="scroll-mt-24 border-b border-line">
+    <div class="shell py-16 md:py-24">
+      <SectionHead
+        index="05"
+        kicker="Stage gates"
+        title="Four gates. None of them closed."
+        lead="Progress is reported as gates passed or open, not as a readiness score. No gate is marked complete in this edition."
+      />
+
+      <ol class="mt-12 grid gap-8 border-t border-line pt-8 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          gates.map((gate) => (
+            <li class="flex flex-col">
+              <div class="flex items-center justify-between">
+                <span class="mono text-[0.625rem] text-muted">{gate.id}</span>
+                <span class="flex h-4 w-4 items-center justify-center border border-pending/50 bg-pending-bg" aria-hidden="true">
+                  <span class="h-1 w-1 bg-pending" />
+                </span>
+              </div>
+              <h3 class="mt-5 font-display text-[1.05rem] font-medium tracking-[-0.02em] text-ink">{gate.title}</h3>
+              <p class="mt-2 flex-1 text-[0.8125rem] leading-relaxed text-ink-soft">{gate.body}</p>
+              <p class="mt-4 font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-pending">
+                Status · {gate.status}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="mt-10 border-l-2 border-pending bg-paper-deep/60 py-4 pl-5 pr-4">
+        <p class="font-mono text-[0.625rem] uppercase tracking-[0.1em] text-pending">Gate criteria pending</p>
+        <p class="mt-1.5 max-w-[70ch] text-[0.8125rem] leading-relaxed text-ink-soft">
+          Acceptance thresholds for each gate will be written into the method record before
+          the corresponding experiment begins. This avoids moving the target after seeing
+          the data.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Judge the concept by its method, not its adjectives."
+    body="The methodology page sets out instruments, controls and the rules that decide when a figure may leave the pending state."
+    primary={{ label: 'Read the methodology', href: '/methodology/' }}
+    secondary={{ label: 'See the figures', href: '/research/' }}
+  />
+</BaseLayout>

@@ -1,0 +1,324 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import SectionHead from '../components/SectionHead.astro';
+import IntegrityNote from '../components/IntegrityNote.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ArrowLink from '../components/ArrowLink.astro';
+import StatusChip from '../components/StatusChip.astro';
+import { METHOD_WORKFLOW, INTEGRITY_RULES } from '../data/content';
+import { METHODS, FIGURES, FIGURE_STATS } from '../data/research';
+
+const limits = [
+  {
+    technique: 'AAS',
+    tells: 'Concentration of one target element in a prepared solution.',
+    cannot: 'Speciation, spatial distribution, or the presence of elements not being measured. Matrix effects must be checked.',
+  },
+  {
+    technique: 'FT-IR',
+    tells: 'Vibrational bands associated with molecular groups.',
+    cannot: 'Prove a full structure on its own. Overlapping bands and water interference require careful assignment.',
+  },
+  {
+    technique: 'SEM',
+    tells: 'Morphology within the imaged field at a stated magnification.',
+    cannot: 'Establish chemical identity, or represent the whole batch. Preparation can create artefacts.',
+  },
+  {
+    technique: 'SEM–EDS',
+    tells: 'Elemental signals and their spatial distribution within detection limits.',
+    cannot: 'Reliably quantify trace or light elements, or resolve overlapping peaks without further work.',
+  },
+  {
+    technique: 'Antibacterial assay',
+    tells: 'Growth response of defined strains under a defined in-vitro protocol.',
+    cannot: 'Establish field efficacy, safety to users, or drinking-water suitability.',
+  },
+];
+
+const checklist = [
+  { requirement: 'Raw instrument export', detail: 'Unprocessed file, hash recorded', state: 'Open' },
+  { requirement: 'Acquisition metadata', detail: 'Instrument conditions, operator, date', state: 'Open' },
+  { requirement: 'Sample and batch identifiers', detail: 'Traceable to preparation record', state: 'Open' },
+  { requirement: 'Calibration and blanks', detail: 'Levels, replicates, acceptance criteria', state: 'Open' },
+  { requirement: 'Uncertainty statement', detail: 'Reported with the value, not after it', state: 'Open' },
+  { requirement: 'Second-reviewer sign-off', detail: 'Figure checked against raw data', state: 'Open' },
+];
+---
+
+<BaseLayout
+  title="Methodology"
+  description="Instruments, analytical workflow and data-integrity rules used to build the BHEMETRIA evidence register."
+>
+  <PageHero
+    index="04"
+    kicker="Methodology"
+    title="A result is a method plus a file, or it is not a result."
+    lead="This page defines how the material is characterised, what each instrument can and cannot show, and the rules that decide when a placeholder becomes a verified figure."
+    status="pending"
+    statusLabel="0 of 6 figures verified"
+    meta={[
+      { label: 'Techniques', value: String(METHODS.length).padStart(2, '0') },
+      { label: 'Registered plates', value: String(FIGURES.length).padStart(2, '0') },
+      { label: 'Verified', value: String(FIGURE_STATS.verified).padStart(2, '0') },
+      { label: 'Review', value: 'Internal, two-person' },
+    ]}
+  >
+    <div slot="actions" class="mt-8 flex flex-wrap gap-3">
+      <a href="/research/" class="btn btn-primary">See the plates <Icon name="arrow-right" size={14} /></a>
+      <a href="#integrity" class="btn btn-ghost">Integrity rules</a>
+    </div>
+  </PageHero>
+
+  <!-- WORKFLOW -->
+  <section class="border-b border-line">
+    <div class="shell py-16 md:py-24">
+      <SectionHead
+        index="01"
+        kicker="Workflow"
+        title="Six stages, in a fixed order."
+        lead="The sequence is deliberately conservative. Nothing is interpreted before it is documented, and nothing is published before it is reviewed."
+      />
+
+      <ol class="mt-12 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          METHOD_WORKFLOW.map((step) => (
+            <li class="border-t border-line pt-5">
+              <div class="flex items-center justify-between">
+                <span class="mono text-[0.6875rem] text-forest-600">{step.id}</span>
+                <span class="h-1.5 w-1.5 rounded-full bg-sage-400" aria-hidden="true" />
+              </div>
+              <h3 class="mt-5 font-display text-[1.2rem] font-medium tracking-[-0.025em] text-ink">{step.name}</h3>
+              <p class="mt-2 text-[0.8125rem] leading-relaxed text-ink-soft">{step.note}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- INSTRUMENTS -->
+  <section class="border-b border-line bg-paper-raised/60">
+    <div class="shell py-16 md:py-24">
+      <SectionHead
+        index="02"
+        kicker="Instruments"
+        title="Five techniques, each with a defined job."
+        lead="These are general descriptions of what each technique measures. They are not claims about results obtained by this project."
+      />
+
+      <div class="mt-12 grid gap-6 sm:grid-cols-2">
+        {
+          METHODS.map((method) => (
+            <article
+              class:list={[
+                'flex flex-col border border-line bg-paper p-6',
+                method.id === 'assay' && 'sm:col-span-2',
+              ]}
+            >
+              <div class="flex items-start justify-between gap-4">
+                <span class="font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-forest-700">
+                  {method.abbreviation}
+                </span>
+                <StatusChip status={method.status} label="No verified output" />
+              </div>
+              <h3 class="mt-4 font-display text-[1.15rem] font-medium tracking-[-0.02em] text-ink">
+                {method.name}
+              </h3>
+              <dl class="mt-5 grid gap-4 border-t border-line pt-4 sm:grid-cols-2">
+                <div>
+                  <dt class="label text-muted">Measures</dt>
+                  <dd class="mt-1 text-[0.8125rem] leading-relaxed text-ink-soft">{method.measures}</dd>
+                </div>
+                <div>
+                  <dt class="label text-muted">Output</dt>
+                  <dd class="mt-1 text-[0.8125rem] leading-relaxed text-ink-soft">{method.output}</dd>
+                  {method.figureRefs.length > 0 && (
+                    <dd class="mt-2 flex flex-wrap gap-x-3 gap-y-1">
+                      {method.figureRefs.map((ref) => (
+                        <span class="font-mono text-[0.5625rem] uppercase tracking-[0.06em] text-pending">{ref}</span>
+                      ))}
+                    </dd>
+                  )}
+                </div>
+              </dl>
+              {method.id === 'assay' && (
+                <div class="mt-4 border-l-2 border-pending bg-paper-deep/60 py-3 pl-4 pr-3">
+                  <p class="font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-pending">
+                    Assay record incomplete
+                  </p>
+                  <p class="mt-1 text-[0.8125rem] leading-relaxed text-ink-soft">
+                    Strains, method, controls, replicates and endpoint are still to be confirmed.
+                    No antibacterial figure has been supplied, and no efficacy claim is made.
+                  </p>
+                </div>
+              )}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- LIMITS -->
+  <section class="border-b border-line">
+    <div class="shell py-16 md:py-24">
+      <SectionHead
+        index="03"
+        kicker="Limits of evidence"
+        title="What each technique cannot tell you."
+        lead="Stating the limits is not a weakness in the method. It is the difference between a measurement and a marketing claim."
+      />
+
+      <div class="mt-10 overflow-x-auto border border-line">
+        <table class="w-full min-w-[44rem] border-collapse text-left">
+          <caption class="sr-only">Technique capabilities and limitations</caption>
+          <thead>
+            <tr class="bg-paper-deep/60">
+              <th scope="col" class="px-4 py-3 font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-muted">Technique</th>
+              <th scope="col" class="px-4 py-3 font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-muted">Can show</th>
+              <th scope="col" class="px-4 py-3 font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-muted">Cannot establish</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              limits.map((row) => (
+                <tr class="border-t border-line align-top">
+                  <th scope="row" class="px-4 py-4 font-display text-[0.9375rem] font-medium text-ink">{row.technique}</th>
+                  <td class="px-4 py-4 text-[0.8125rem] leading-relaxed text-ink-soft">{row.tells}</td>
+                  <td class="px-4 py-4 text-[0.8125rem] leading-relaxed text-ink-soft">{row.cannot}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-6 grid gap-6 md:grid-cols-2">
+        <IntegrityNote title="No composite figures" variant="warning">
+          Spectra, micrographs and maps are published individually. Combining images or
+          overlaying annotations is disclosed, never silent.
+        </IntegrityNote>
+        <IntegrityNote title="No borrowed assignments">
+          FT-IR band assignments and EDS peak labels must be supported by primary literature
+          and checked against the blank. Until then, they are not written.
+        </IntegrityNote>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTEGRITY -->
+  <section id="integrity" class="on-dark scroll-mt-24 border-b border-forest-950 bg-forest-900 text-paper">
+    <div class="shell py-16 md:py-24">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <p class="kicker !text-lime-300">04 / Integrity</p>
+          <h2 class="h2 mt-5 max-w-[14ch] text-paper">Six rules that outrank the narrative.</h2>
+          <p class="mt-5 max-w-[38ch] text-[0.9375rem] leading-relaxed text-sage-300">
+            These rules apply to every page, figure and caption in the dossier. They are
+            written as constraints so that an inconvenient result cannot be quietly softened.
+          </p>
+
+          <div class="mt-8 border border-paper/15 bg-forest-950/40 p-5">
+            <p class="flex items-center gap-2 font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-lime-300">
+              <Icon name="repeat" size={13} /> How a figure leaves pending
+            </p>
+            <ol class="mt-3 space-y-2.5 text-[0.8125rem] text-sage-300">
+              <li class="flex gap-3"><span class="mono text-[0.5625rem] text-lime-300">01</span> Raw export and metadata archived.</li>
+              <li class="flex gap-3"><span class="mono text-[0.5625rem] text-lime-300">02</span> A second reviewer checks figure against raw data.</li>
+              <li class="flex gap-3"><span class="mono text-[0.5625rem] text-lime-300">03</span> Status, caption, method note and date change together.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <ul class="grid gap-x-8 gap-y-0 sm:grid-cols-2">
+            {
+              INTEGRITY_RULES.map((rule, i) => (
+                <li class="border-t border-paper/15 py-5">
+                  <div class="flex items-baseline gap-3">
+                    <span class="mono text-[0.5625rem] text-lime-300">{String(i + 1).padStart(2, '0')}</span>
+                    <h3 class="font-display text-[0.9875rem] font-medium tracking-[-0.01em] text-paper">{rule.title}</h3>
+                  </div>
+                  <p class="mt-2 pl-7 text-[0.8125rem] leading-relaxed text-sage-300">{rule.body}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHECKLIST -->
+  <section class="border-b border-line">
+    <div class="shell py-16 md:py-24">
+      <SectionHead
+        index="05"
+        kicker="Reproducibility"
+        title="What must exist alongside every published figure."
+        lead="A caption is not a method. The following records are the minimum package that travels with a verified plate."
+      />
+
+      <div class="mt-10 grid gap-10 lg:grid-cols-12">
+        <div class="min-w-0 lg:col-span-8">
+          <div class="overflow-x-auto border border-line">
+            <table class="w-full min-w-[34rem] border-collapse text-left">
+              <caption class="sr-only">Reproducibility checklist</caption>
+              <thead>
+                <tr class="bg-paper-deep/60">
+                  <th scope="col" class="px-4 py-3 font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-muted">Requirement</th>
+                  <th scope="col" class="px-4 py-3 font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-muted">Record in package</th>
+                  <th scope="col" class="px-4 py-3 font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-muted">State</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  checklist.map((item) => (
+                    <tr class="border-t border-line">
+                      <th scope="row" class="px-4 py-3.5 text-[0.8125rem] font-medium text-ink">{item.requirement}</th>
+                      <td class="px-4 py-3.5 text-[0.8125rem] text-ink-soft">{item.detail}</td>
+                      <td class="whitespace-nowrap px-4 py-3.5 font-mono text-[0.5625rem] uppercase tracking-[0.06em] text-pending">{item.state}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+          <p class="mt-4 font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.07em] text-muted">
+            All rows are open in the current edition. The checklist becomes evidence when it is complete, not when it is promised.
+          </p>
+        </div>
+
+        <aside class="lg:col-span-4">
+          <div class="border-t border-line pt-5">
+            <p class="kicker">This edition</p>
+            <p class="mt-3 text-[0.875rem] leading-relaxed text-ink-soft">
+              Textual results in the Research section are Lorem ipsum placeholder copy, marked
+              as such. They exist to test layout and are not findings.
+            </p>
+            <div class="mt-5">
+              <ArrowLink label="See how results are labelled" href="/research/" />
+            </div>
+          </div>
+          <div class="mt-8 border-t border-line pt-5">
+            <p class="kicker">Review model</p>
+            <p class="mt-3 text-[0.875rem] leading-relaxed text-ink-soft">
+              Two-person internal review is the minimum. External validation is a later gate
+              and is not claimed.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Check the method against the plates."
+    body="The evidence register lists every figure, its method, its question and its exact status. Nothing is hidden behind a scroll."
+    primary={{ label: 'Open the register', href: '/research/' }}
+    secondary={{ label: 'Product boundaries', href: '/product/' }}
+  />
+</BaseLayout>

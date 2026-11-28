@@ -1,0 +1,60 @@
+---
+/**
+ * Editorial section heading: numbered kicker in the left column,
+ * title and optional lead in the right columns.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  index?: string;
+  kicker?: string;
+  title: string;
+  lead?: string;
+  onDark?: boolean;
+  class?: string;
+  id?: string;
+  linkLabel?: string;
+  linkHref?: string;
+}
+
+const {
+  index,
+  kicker,
+  title,
+  lead,
+  onDark = false,
+  class: className = '',
+  id,
+  linkLabel,
+  linkHref,
+} = Astro.props;
+---
+
+<div class:list={['grid gap-6 md:grid-cols-12 md:gap-8', className]}>
+  <div class="md:col-span-4">
+    <div class="flex items-baseline gap-3">
+      {index && <span class:list={['numeral', onDark && '!text-sage-500']}>{index}</span>}
+      {kicker && (
+        <span class:list={['kicker', onDark && '!text-sage-400']}>{kicker}</span>
+      )}
+    </div>
+  </div>
+  <div class="md:col-span-8">
+    <h2 id={id} class:list={['h2', onDark ? 'text-paper' : 'text-ink']}>{title}</h2>
+    {lead && (
+      <p class:list={['lead mt-5', onDark && '!text-sage-300']}>{lead}</p>
+    )}
+    {linkLabel && linkHref && (
+      <a
+        href={linkHref}
+        class:list={[
+          'group mt-6 inline-flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.12em] underline-offset-4',
+          onDark ? 'text-lime-300 hover:text-lime-200' : 'text-forest-700 hover:text-forest-600',
+        ]}
+      >
+        {linkLabel}
+        <Icon name="arrow-right" size={15} class="transition-transform group-hover:translate-x-1" />
+      </a>
+    )}
+  </div>
+</div>

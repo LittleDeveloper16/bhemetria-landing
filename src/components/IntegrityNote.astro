@@ -1,0 +1,39 @@
+---
+/**
+ * Inline / block notice used to mark placeholders and integrity boundaries.
+ * Never remove the qualification from a pending figure.
+ */
+import Icon from './Icon.astro';
+
+interface Props {
+  title?: string;
+  variant?: 'note' | 'warning';
+  class?: string;
+  compact?: boolean;
+}
+
+const {
+  title = 'Evidence note',
+  variant = 'note',
+  class: className = '',
+  compact = false,
+} = Astro.props;
+---
+
+<div
+  class:list={[
+    'relative border-l-2 bg-paper-deep/70',
+    variant === 'warning' ? 'border-pending' : 'border-forest-600',
+    compact ? 'py-3 pl-4 pr-3' : 'py-4 pl-5 pr-4',
+    className,
+  ]}
+  role="note"
+>
+  <p class="flex items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-ink">
+    <Icon name={variant === 'warning' ? 'alert' : 'info'} size={13} class="text-forest-700" />
+    {title}
+  </p>
+  <div class:list={['text-[0.8125rem] leading-relaxed text-ink-soft', compact ? 'mt-1' : 'mt-1.5']}>
+    <slot />
+  </div>
+</div>

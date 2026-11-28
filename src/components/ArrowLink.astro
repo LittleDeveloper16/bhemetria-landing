@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  label: string;
+  href: string;
+  class?: string;
+  onDark?: boolean;
+}
+
+const { label, href, class: className = '', onDark = false } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[
+    'group inline-flex items-center gap-2 font-mono text-[0.6875rem] uppercase tracking-[0.12em] transition-colors',
+    onDark ? 'text-lime-300 hover:text-lime-200' : 'text-forest-700 hover:text-forest-600',
+    className,
+  ]}
+>
+  <span class="border-b border-current pb-0.5">{label}</span>
+  <Icon name="arrow-right" size={14} class="transition-transform group-hover:translate-x-1" />
+</a>

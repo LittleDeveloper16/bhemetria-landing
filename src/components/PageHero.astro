@@ -1,0 +1,66 @@
+---
+/**
+ * Inner-page masthead. Left: title and lead. Right: a compact metadata column.
+ */
+import StatusChip from './StatusChip.astro';
+
+interface MetaItem {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  index: string;
+  kicker: string;
+  title: string;
+  lead?: string;
+  meta?: MetaItem[];
+  status?: 'pending' | 'verified';
+  statusLabel?: string;
+}
+
+const { index, kicker, title, lead, meta = [], status, statusLabel } = Astro.props;
+---
+
+<header class="border-b border-line">
+  <div class="shell pb-14 pt-10 md:pb-20 md:pt-14">
+    <nav aria-label="Breadcrumb" class="mb-8">
+      <ol class="flex items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.12em] text-muted">
+        <li><a href="/" class="link-plain hover:text-forest-700">Dossier</a></li>
+        <li aria-hidden="true" class="text-line-strong">/</li>
+        <li aria-current="page" class="text-ink">{kicker}</li>
+      </ol>
+    </nav>
+
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-8">
+        <div class="mb-6 flex items-baseline gap-3">
+          <span class="numeral text-forest-600">{index}</span>
+          <span class="kicker">{kicker}</span>
+        </div>
+        <h1 class="h1 max-w-[17ch] text-ink">{title}</h1>
+        {lead && <p class="lead mt-6 max-w-[52ch]">{lead}</p>}
+        <slot name="actions" />
+      </div>
+
+      <aside class="lg:col-span-4 lg:border-l lg:border-line lg:pl-8">
+        {status && (
+          <div class="mb-6 flex items-center gap-3">
+            <StatusChip status={status} label={statusLabel} />
+          </div>
+        )}
+        {meta.length > 0 && (
+          <dl class="divide-y divide-line border-y border-line">
+            {meta.map((item) => (
+              <div class="flex items-baseline justify-between gap-4 py-3">
+                <dt class="font-mono text-[0.625rem] uppercase tracking-[0.1em] text-muted">{item.label}</dt>
+                <dd class="mono text-right text-[0.6875rem] text-ink">{item.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <slot name="aside" />
+      </aside>
+    </div>
+  </div>
+</header>

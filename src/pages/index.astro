@@ -1,0 +1,418 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Figure from '../components/Figure.astro';
+import IntegrityNote from '../components/IntegrityNote.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ArrowLink from '../components/ArrowLink.astro';
+import StatusChip from '../components/StatusChip.astro';
+import { SITE, CTAS } from '../data/site';
+import { FIGURES, FIGURE_STATS, METHODS } from '../data/research';
+
+const heroPlate = FIGURES[3];
+const previewFigures = [FIGURES[0], FIGURES[2], FIGURES[5]];
+
+const indexLinks = [
+  {
+    index: '02',
+    label: 'Product',
+    href: '/product/',
+    desc: 'The treatment concept, its boundaries and design targets.',
+  },
+  {
+    index: '03',
+    label: 'Technology',
+    href: '/technology/',
+    desc: 'Material architecture and mechanism hypotheses.',
+  },
+  {
+    index: '04',
+    label: 'Methodology',
+    href: '/methodology/',
+    desc: 'Instruments, protocol and data-integrity rules.',
+  },
+  {
+    index: '05',
+    label: 'Research',
+    href: '/research/',
+    desc: 'Six plates and the current evidence register.',
+  },
+];
+
+const workstreams = [
+  {
+    index: '01',
+    title: 'Material',
+    body: 'A low-impact precursor, processed into a porous adsorbent. Feedstock, chemistry and structure are treated as variables to be measured — not assumed.',
+    href: '/technology/',
+    link: 'Material architecture',
+    icon: 'layers' as const,
+  },
+  {
+    index: '02',
+    title: 'Method',
+    body: 'AAS quantifies. FT-IR identifies surface groups. SEM and SEM–EDS describe structure and elemental distribution. Each output is registered.',
+    href: '/methodology/',
+    link: 'Analytical workflow',
+    icon: 'microscope' as const,
+  },
+  {
+    index: '03',
+    title: 'Evidence',
+    body: 'Every figure on this site carries a status. Nothing is described as a result until raw data, metadata and review exist together.',
+    href: '/research/',
+    link: 'Evidence register',
+    icon: 'shield' as const,
+  },
+];
+
+const methodPoints = [
+  { id: '01', title: 'Design', note: 'Question and acceptance criteria first.' },
+  { id: '02', title: 'Characterise', note: 'Structure and surface, with metadata.' },
+  { id: '03', title: 'Quantify', note: 'Calibration, blanks and replicates.' },
+  { id: '04', title: 'Report', note: 'Figure, uncertainty and limitation together.' },
+];
+
+const nonClaims = [
+  'That the material is safe to drink, or makes water potable.',
+  'That a removal efficiency, capacity or cost advantage has been achieved.',
+  'That field performance matches bench behaviour.',
+  'That any green, circular or low-carbon benefit is proven.',
+];
+---
+
+<BaseLayout
+  title="Material-led water research"
+  description={SITE.description}
+>
+  <!-- HERO -->
+  <section class="relative overflow-hidden border-b border-line">
+    <div class="pointer-events-none absolute inset-0 hairline-columns opacity-40" aria-hidden="true"></div>
+    <div class="shell relative pb-14 pt-12 md:pb-20 md:pt-16">
+      <div class="grid items-start gap-14 lg:grid-cols-12 lg:gap-10">
+        <div class="lg:col-span-7">
+          <div class="reveal flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span class="kicker text-forest-600">01 / Research dossier</span>
+            <span class="h-px w-8 bg-line-strong" aria-hidden="true"></span>
+            <span class="kicker">Edition {SITE.edition} · {SITE.programme}</span>
+          </div>
+
+          <h1 class="display reveal reveal-delay-1 mt-7 max-w-[13ch] text-ink">
+            Water, treated as a <span class="relative whitespace-nowrap text-forest-700">material
+              <span class="absolute inset-x-0 bottom-[0.08em] -z-10 h-[0.16em] bg-lime-300/80" aria-hidden="true"></span>
+            </span> problem.
+          </h1>
+
+          <p class="reveal reveal-delay-2 mt-7 max-w-[47ch] text-[1.0625rem] leading-[1.65] text-ink-soft">
+            BHEMETRIA Research is a material-led investigation into sustainable water
+            treatment: a porous adsorbent, characterised by instrument data, and presented
+            with its uncertainty intact.
+          </p>
+
+          <div class="reveal reveal-delay-3 mt-9 flex flex-wrap items-center gap-3">
+            <a href={CTAS.research.href} class="btn btn-primary">
+              Read the research
+              <Icon name="arrow-right" size={14} />
+            </a>
+            <a href="/technology/" class="btn btn-ghost">How it works</a>
+          </div>
+
+          <div class="reveal reveal-delay-3 mt-12 grid max-w-xl grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-5 sm:grid-cols-4">
+            <div>
+              <p class="mono text-[1.35rem] leading-none text-ink">{String(FIGURE_STATS.total).padStart(2, '0')}</p>
+              <p class="label mt-1.5 text-muted">Evidence plates</p>
+            </div>
+            <div>
+              <p class="mono text-[1.35rem] leading-none text-pending">{String(FIGURE_STATS.verified).padStart(2, '0')}</p>
+              <p class="label mt-1.5 text-muted">Verified</p>
+            </div>
+            <div>
+              <p class="mono text-[1.35rem] leading-none text-ink">{String(METHODS.length).padStart(2, '0')}</p>
+              <p class="label mt-1.5 text-muted">Methods</p>
+            </div>
+            <div>
+              <p class="mono text-[1.35rem] leading-none text-ink">2026</p>
+              <p class="label mt-1.5 text-muted">Edition</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Specimen plate -->
+        <div class="reveal reveal-delay-2 lg:col-span-5 lg:pt-2">
+          <div class="relative ml-auto max-w-md">
+            <span class="absolute -left-3 top-8 hidden h-24 w-px bg-lime-500 sm:block" aria-hidden="true"></span>
+            <div class="plate">
+              <div class="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
+                <p class="font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-muted">
+                  Plate 04 / surface
+                </p>
+                <StatusChip status={heroPlate.status} label="Pending" />
+              </div>
+              <div class="p-3">
+                <div class="plate-frame reg-marks overflow-hidden border border-line">
+                  <img
+                    src={heroPlate.src}
+                    alt={heroPlate.alt}
+                    width={heroPlate.width}
+                    height={heroPlate.height}
+                    loading="eager"
+                    fetchpriority="high"
+                    class="block w-full bg-paper-deep"
+                    style={`aspect-ratio:${heroPlate.width} / ${heroPlate.height};`}
+                  />
+                </div>
+              </div>
+              <dl class="divide-y divide-line border-t border-line px-4">
+                <div class="flex items-baseline justify-between gap-4 py-2.5">
+                  <dt class="label text-muted">Method</dt>
+                  <dd class="mono text-[0.625rem] text-ink">SEM</dd>
+                </div>
+                <div class="flex items-baseline justify-between gap-4 py-2.5">
+                  <dt class="label text-muted">Acquisition</dt>
+                  <dd class="mono text-[0.625rem] text-pending">Pending</dd>
+                </div>
+                <div class="flex items-baseline justify-between gap-4 py-2.5">
+                  <dt class="label text-muted">Interpretation</dt>
+                  <dd class="mono text-[0.625rem] text-pending">Withheld</dd>
+                </div>
+              </dl>
+              <a
+                href={`/research/#${heroPlate.slug}`}
+                class="flex items-center justify-between gap-3 border-t border-line px-4 py-3 font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-forest-700 transition-colors hover:bg-sage-200/40"
+              >
+                Open plate 04 in the register
+                <Icon name="arrow-up-right" size={12} />
+              </a>
+            </div>
+
+            <p class="mt-3 flex items-start gap-2 font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.06em] text-muted">
+              <Icon name="info" size={12} class="mt-0.5 shrink-0" />
+              This is a labelled placeholder. No micrograph has been supplied for publication.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOSSIER INDEX -->
+  <section id="index" aria-labelledby="index-heading" class="border-b border-line">
+    <h2 id="index-heading" class="sr-only">Dossier index</h2>
+    <div class="shell">
+      <ul class="grid divide-y divide-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        {
+          indexLinks.map((item) => (
+            <li class="lg:first:pl-0">
+              <a href={item.href} class="group flex h-full flex-col gap-3 py-6 transition-colors hover:bg-paper-deep/50 sm:px-5 lg:px-6 lg:first:pl-0">
+                <span class="flex items-baseline justify-between">
+                  <span class="numeral">{item.index}</span>
+                  <Icon name="arrow-up-right" size={14} class="text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-forest-700" />
+                </span>
+                <span class="font-display text-[1.1rem] font-medium tracking-[-0.02em] text-ink group-hover:text-forest-700">{item.label}</span>
+                <span class="text-[0.8125rem] leading-relaxed text-muted">{item.desc}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- PREMISE -->
+  <section class="border-b border-line">
+    <div class="shell py-16 md:py-24">
+      <SectionHead
+        index="02"
+        kicker="Premise"
+        title="Most water problems are framed as chemistry. We treat them as design problems."
+        lead="A material either works under stated conditions or it does not. The work is to define those conditions precisely enough that the answer can be checked."
+      />
+
+      <div class="mt-12 grid gap-10 border-t border-line pt-10 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <div class="bg-forest-900 p-6 text-paper">
+            <p class="kicker !text-lime-300">Research question</p>
+            <p class="mt-4 font-display text-[1.3rem] font-medium leading-[1.3] tracking-[-0.025em]">
+              Can a low-impact material remove target contaminants reproducibly — and prove it?
+            </p>
+            <div class="mt-6 flex items-center gap-2 border-t border-paper/15 pt-4">
+              <span class="dot bg-lime-300"></span>
+              <span class="font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-sage-300">Status · open</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-8 md:pl-8">
+          <p class="max-w-[36ch] font-display text-[clamp(1.45rem,2.4vw,2rem)] font-[450] leading-[1.32] tracking-[-0.03em] text-ink">
+            Adsorption is well understood in principle. What remains uncertain is how a
+            specific, sustainably sourced material behaves in a real water matrix — and
+            whether that behaviour survives regeneration, scale-up and scrutiny.
+          </p>
+          <div class="mt-7 grid gap-6 sm:grid-cols-2">
+            <p class="text-[0.875rem] leading-relaxed text-ink-soft">
+              The dossier therefore separates three things that are often blended together
+              in sustainability communication: the material we propose, the measurements we
+              have made, and the claims we hope to earn.
+            </p>
+            <p class="text-[0.875rem] leading-relaxed text-ink-soft">
+              Each has its own page and its own status. Where evidence does not yet exist,
+              the site says so in the same typographic voice as everything else — not in a
+              footnote.
+            </p>
+          </div>
+          <div class="mt-8 flex flex-wrap gap-x-8 gap-y-4 border-t border-line pt-5">
+            <ArrowLink label="Product boundaries" href="/product/" />
+            <ArrowLink label="Evidence register" href="/research/" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKSTREAMS -->
+  <section class="border-b border-line bg-paper-raised/60">
+    <div class="shell py-16 md:py-24">
+      <SectionHead
+        index="03"
+        kicker="Workstreams"
+        title="Three linked lines of work, one standard of proof."
+        lead="Material, method and evidence are developed together. A result that cannot be traced to a method is not a result."
+      />
+
+      <div class="mt-12 grid border-t border-line md:grid-cols-3 md:divide-x md:divide-line">
+        {
+          workstreams.map((item, i) => (
+            <article class:list={['group flex flex-col py-8 md:px-7 md:py-9', i === 0 && 'md:pl-0']}>
+              <div class="flex items-start justify-between">
+                <span class="numeral">{item.index}</span>
+                <span class="flex h-9 w-9 items-center justify-center border border-line text-forest-700">
+                  <Icon name={item.icon} size={17} />
+                </span>
+              </div>
+              <h3 class="h3 mt-7 text-ink">{item.title}</h3>
+              <p class="mt-3 flex-1 text-[0.875rem] leading-relaxed text-ink-soft">{item.body}</p>
+              <div class="mt-7">
+                <ArrowLink label={item.link} href={item.href} />
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- EVIDENCE PREVIEW -->
+  <section class="border-b border-line">
+    <div class="shell py-16 md:py-24">
+      <SectionHead
+        index="04"
+        kicker="Evidence preview"
+        title="The register, before the results."
+        lead="Six plates are planned. All six are currently placeholders, stamped at the pixel level and tracked in the register."
+        linkLabel="Enter the evidence register"
+        linkHref="/research/"
+      />
+
+      <div class="mt-12 grid gap-10 md:grid-cols-12 md:gap-8">
+        <div class="md:col-span-7">
+          <Figure figure={previewFigures[0]} priority />
+        </div>
+        <div class="md:col-span-5 md:pt-16">
+          <Figure figure={previewFigures[1]} />
+        </div>
+      </div>
+
+      <div class="mt-12">
+        <IntegrityNote title="Reading these plates">
+          A stamped plate is not a figure in the scientific sense. It is a reserved position
+          in the dossier, with its method, question and caption already fixed. Verification
+          replaces the image and changes one status — nothing else.
+        </IntegrityNote>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHOD BAND -->
+  <section class="on-dark bg-forest-900 text-paper">
+    <div class="shell py-16 md:py-24">
+      <div class="grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <p class="kicker !text-lime-300">05 / Method</p>
+          <h2 class="h2 mt-5 max-w-[16ch] text-paper">Evidence before narrative.</h2>
+          <p class="mt-5 max-w-[38ch] text-[0.9375rem] leading-relaxed text-sage-300">
+            The sequence is fixed. Design the question, characterise the material, quantify
+            against a calibration, then report the figure with its uncertainty.
+          </p>
+          <div class="mt-8">
+            <ArrowLink label="Read the methodology" href="/methodology/" onDark />
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <ol class="divide-y divide-paper/15 border-y border-paper/15">
+            {
+              methodPoints.map((point) => (
+                <li class="grid grid-cols-[auto_1fr] gap-5 py-5 sm:grid-cols-[3rem_8rem_1fr] sm:items-baseline">
+                  <span class="mono text-[0.6875rem] text-lime-300">{point.id}</span>
+                  <span class="font-display text-[1.05rem] font-medium tracking-[-0.02em] text-paper">{point.title}</span>
+                  <span class="col-start-2 text-[0.8125rem] leading-relaxed text-sage-300 sm:col-start-3">{point.note}</span>
+                </li>
+              ))
+            }
+          </ol>
+
+          <div class="mt-7 flex items-start gap-2.5">
+            <Icon name="clock" size={14} class="mt-0.5 shrink-0 text-lime-300" />
+            <p class="font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.07em] text-sage-400">
+              Current dossier state — 0 verified plates, 6 pending. This line updates when the
+              register does.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NON-CLAIMS -->
+  <section class="border-b border-line">
+    <div class="shell py-16 md:py-24">
+      <div class="grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-5">
+          <p class="kicker">06 / Integrity</p>
+          <h2 class="h2 mt-5 max-w-[15ch]">What this dossier does not claim.</h2>
+          <p class="mt-5 max-w-[36ch] text-[0.9375rem] leading-relaxed text-ink-soft">
+            The absence of a claim is deliberate. These are the statements a water
+            technology is most likely to overreach on — so they are written down as
+            boundaries.
+          </p>
+          <div class="mt-7">
+            <ArrowLink label="Integrity rules" href="/methodology/#integrity" />
+          </div>
+        </div>
+
+        <div class="md:col-span-7">
+          <ul class="divide-y divide-line border-y border-line">
+            {
+              nonClaims.map((claim, i) => (
+                <li class="flex items-start gap-4 py-4">
+                  <span class="mono mt-0.5 text-[0.625rem] text-pending">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="flex h-5 w-5 shrink-0 items-center justify-center border border-pending/40 bg-pending-bg text-pending">
+                    <Icon name="close" size={11} />
+                  </span>
+                  <span class="text-[0.875rem] leading-relaxed text-ink">{claim}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-5 font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.07em] text-muted">
+            A claim becomes permitted only when the register holds evidence for it, at the
+            scale and conditions it describes.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

@@ -1,0 +1,75 @@
+---
+/**
+ * Research figure plate.
+ *
+ * Renders the PNG exactly as supplied, with its registry ID, status and
+ * method note. A pending figure must never be presented without its chip.
+ */
+import type { ResearchFigure } from '../data/research';
+import StatusChip from './StatusChip.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  figure: ResearchFigure;
+  /** Show caption block below the plate. */
+  caption?: boolean;
+  /** Eager-load only for the first meaningful image. */
+  priority?: boolean;
+  class?: string;
+  href?: string | null;
+}
+
+const {
+  figure,
+  caption = true,
+  priority = false,
+  class: className = '',
+  href = `/research/#${figure.slug}`,
+} = Astro.props;
+
+const ratio = `${figure.width} / ${figure.height}`;
+---
+
+<figure class:list={['group flex flex-col', className]} data-figure={figure.id}>
+  <div class="mb-2.5 flex items-center justify-between gap-3 border-b border-line pb-2.5">
+    <span class="mono text-[0.625rem] tracking-[0.1em] text-pending">{figure.id}</span>
+    <StatusChip status={figure.status} />
+  </div>
+
+  <div class="plate plate-frame reg-marks overflow-hidden">
+    <a
+      href={href ?? undefined}
+      class="block focus-visible:outline-offset-[-4px]"
+      aria-label={`${figure.title} — ${figure.status === 'pending' ? 'placeholder pending verification' : 'verified figure'}`}
+      tabindex={href ? 0 : -1}
+    >
+      <img
+        src={figure.src}
+        alt={figure.alt}
+        width={figure.width}
+        height={figure.height}
+        loading={priority ? 'eager' : 'lazy'}
+        decoding={priority ? 'sync' : 'async'}
+        fetchpriority={priority ? 'high' : 'auto'}
+        class="block w-full bg-paper-deep object-cover transition-transform duration-500 ease-out group-hover:scale-[1.008]"
+        style={`aspect-ratio:${ratio};`}
+      />
+    </a>
+  </div>
+
+  {caption && (
+    <figcaption class="mt-4">
+      <div class="flex items-start justify-between gap-4">
+        <h3 class="h3 text-[1.05rem] leading-snug text-ink">{figure.title}</h3>
+        <Icon name="zoom" size={15} class="mt-1 shrink-0 text-muted" />
+      </div>
+      <p class="mt-2 max-w-prose text-[0.8125rem] leading-relaxed text-ink-soft">
+        {figure.caption}
+      </p>
+      <p class="mt-3 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-muted">
+        {figure.methodLong} <span class="text-muted">/</span>
+        {figure.width} × {figure.height} px <span class="text-muted">/</span> PNG
+      </p>
+    </figcaption>
+  )}
+</figure>
