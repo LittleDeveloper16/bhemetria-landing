@@ -1,6 +1,7 @@
 ---
 /**
- * Brand masthead mark + wordmark.
+ * Brand masthead logo.
+ * Source of truth: /public/brand/logo.png (generated from /Research Assets/LOGO.png).
  * The mark is a set of strata bars: a compact reference to layered data.
  */
 interface Props {
@@ -12,14 +13,12 @@ interface Props {
 
 const { size = 'md', linked = true, class: className = '', onDark = false } = Astro.props;
 
-const markSize = { sm: 24, md: 30, lg: 40 }[size];
-const wordSize = {
-  sm: 'text-[0.95rem]',
-  md: 'text-[1.05rem]',
-  lg: 'text-[1.6rem]',
-}[size];
-const tagSize = { sm: 'text-[0.5625rem]', md: 'text-[0.55rem]', lg: 'text-[0.65rem]' }[size];
 const Tag = linked ? 'a' : 'div';
+/** Real logo lockup from /Research Assets/LOGO.png (8574x2382). */
+const LOGO_SRC = '/brand/logo.png';
+const LOGO_ASPECT = 8574 / 2382;
+const LOGO_HEIGHT = { sm: 24, md: 30, lg: 40 }[size];
+const LOGO_WIDTH = Math.round(LOGO_HEIGHT * LOGO_ASPECT * 10) / 10;
 ---
 
 <Tag
@@ -31,36 +30,13 @@ const Tag = linked ? 'a' : 'div';
   ]}
   aria-label={linked ? 'BHEMETRIA Research — home' : undefined}
 >
-  <svg
-    width={markSize}
-    height={markSize}
-    viewBox="0 0 32 32"
-    fill="none"
+  <img
+    src={LOGO_SRC}
+    width={LOGO_WIDTH}
+    height={LOGO_HEIGHT}
+    alt="BHEMETRIA Research"
     aria-hidden="true"
-    class="shrink-0"
-  >
-    <rect x="0.5" y="0.5" width="31" height="31" fill={onDark ? '#F5F3EA' : '#0B241A'}></rect>
-    <g fill={onDark ? '#0B241A' : '#F5F3EA'}>
-      <rect x="7" y="8" width="14" height="2.2"></rect>
-      <rect x="7" y="13" width="18" height="2.2"></rect>
-      <rect x="7" y="18" width="10" height="2.2"></rect>
-      <rect x="7" y="23" width="12" height="2.2" fill={onDark ? '#9A5F26' : '#CDEA6E'}></rect>
-    </g>
-  </svg>
-  <span class="flex flex-col gap-1">
-    <span
-      class:list={[
-        'font-display font-[650] tracking-[-0.02em]',
-        wordSize,
-        onDark ? 'text-paper' : 'text-ink',
-      ]}
-    >BHEMETRIA</span>
-    <span
-      class:list={[
-        'mono uppercase tracking-[0.28em]',
-        tagSize,
-        onDark ? 'text-sage-400' : 'text-muted',
-      ]}
-    >Research</span>
-  </span>
+    class="shrink-0 select-none"
+    loading="eager"
+  />
 </Tag>

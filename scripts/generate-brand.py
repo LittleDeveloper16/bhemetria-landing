@@ -10,12 +10,13 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
-from PIL import Image, ImageDraw
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 BRAND = ROOT / "public" / "brand"
 BRAND.mkdir(parents=True, exist_ok=True)
 MANROPE = Path("/tmp/opencode/fonts/Manrope.ttf")
+RESEARCH_ASSETS = ROOT / "Research Assets" / "LOGO.png"
 FOREST = "#0B241A"
 PAPER = "#F5F3EA"
 LIME = "#CDEA6E"
@@ -82,19 +83,43 @@ def mark_svg(size: int = 44) -> str:
 """
 
 
-def apple_icon() -> None:
+def apple_icon(source: Path) -> None:
     s = 180
-    img = Image.new("RGB", (s, s), FOREST)
-    d = ImageDraw.Draw(img)
-    bars = [(56, 45, 112, 13), (56, 74, 140, 13), (56, 103, 88, 13), (56, 132, 104, 13)]
-    for i, (x, y, w, h) in enumerate(bars):
-        d.rectangle((x, y, x + w, y + h), fill=LIME if i == 3 else PAPER)
-    img.save(ROOT / "public" / "apple-touch-icon.png", optimize=True)
+    img = Image.new("RGBA", (s, s), (0, 0, 0, 0))
+    src = Image.open(source).convert("RGBA")
+    scale = s / max(src.size)
+    src = src.resize((max(1, round(src.width * scale)), max(1, round(src.height * scale))), Image.LANCZOS)
+    img.paste(src, (int(round((s - src.width) / 2)), int(round((s - src.height) / 2))))
+    flat = Image.new("RGBA", (s, s), FOREST)
+    flat.alpha_composite(img)
+    flat = flat.convert("RGBA")
+    flat.save(ROOT / "public" / "apple-touch-icon.png", optimize=True)
+
+
+def favicon_from_logo() -> None:
+    """Embed a downscaled official logo PNG as an SVG favicon (no external file)."""
+    import base64
+
+    src = RESEARCH_ASSETS
+    tmp = Path("/tmp/opencode/favicon-src.png")
+    src2 = Image.open(src).convert("RGBA")
+    size = 64
+    scale = size / max(src2.size)
+    small = src2.resize((max(1, round(src2.width * scale)), max(1, round(src2.height * scale))), Image.LANCZOS)
+    small.save(tmp, format="PNG")
+    b64 = base64.b64encode(tmp.read_bytes()).decode("ascii")
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">'
+        f'<image href="data:image/png;base64,{b64}" width="64" height="64"/></svg>\n'
+    )
+    (ROOT / "public" / "favicon.svg").write_text(svg, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    (BRAND / "logo.svg").write_text(wordmark_svg(), encoding="utf-8")
+    official = Image.open(RESEARCH_ASSETS).convert("RGBA")
+    web = official.resize((1200, max(1, round(official.height * 1200 / official.width))), Image.LANCZOS)
+    web.save(BRAND / "logo.png", format="PNG", optimize=True)
     (BRAND / "logo-mark.svg").write_text(mark_svg(64), encoding="utf-8")
-    (ROOT / "public" / "favicon.svg").write_text(mark_svg(32), encoding="utf-8")
-    apple_icon()
-    print("Wrote brand/logo.svg, brand/logo-mark.svg, favicon.svg, apple-touch-icon.png")
+    favicon_from_logo()
+    apple_icon(RESEARCH_ASSETS)
+    print("Wrote brand/logo.png (official research lockup), brand/logo-mark.svg, favicon.svg, apple-touch-icon.png")
