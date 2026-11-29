@@ -1,13 +1,16 @@
 /**
  * RESEARCH DATASETS — single source of truth.
  *
+ * Content source: BHEMETRIA_I2ASPO.docx (I2ASPO 2026 full paper), including the
+ * submitted result figures and tabulated measurements reproduced below.
+ *
  * IMPORTANT
  * ---------
- * Every figure below is a generated PNG placeholder. It contains no plotted
- * data, no micrograph and no measurement. Replace the file at `src` with the
- * verified instrument export (same filename) and, only then, set
- * `status: 'verified'`, update `caption` / `note` and add the corresponding
- * text to `results.ts`.
+ * Every figure is either a generated PNG placeholder (AAS) or an instrument
+ * export supplied by the research team (FT-IR, SEM, SEM-EDS). Captions and
+ * notes below are transcribed from the submitted paper; band assignments,
+ * quantification and interpretation require reviewer confirmation before any
+ * figure may move to `status: 'verified'`.
  *
  * Never invent values in this file. A pending figure stays pending until the
  * raw file, method metadata and reviewer sign-off exist.
@@ -26,7 +29,7 @@ export interface ResearchFigure {
   method: Method;
   methodLong: string;
   question: string;
-  /** Result caption. Placeholder copy until the verified export is in place. */
+  /** Result caption. Transcribed from the submitted paper; pending verification. */
   caption: string;
   note: string;
   status: FigureStatus;
@@ -36,105 +39,108 @@ export interface ResearchFigure {
   verifiedOn: string | null;
 }
 
-const PENDING_CAPTION =
-  'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Figure caption pending verification; no interpretation is offered until the instrument export has been reviewed.';
-
 export const FIGURES: ResearchFigure[] = [
   {
     id: 'FIG. 01',
     slug: 'aas-calibration',
     src: '/figures/fig-01-aas-calibration.png',
-    alt: 'Placeholder plate for the AAS calibration series. The plot area is empty and stamped pending verification; no calibration data is plotted.',
+    alt: 'Atomic absorption spectrometry quantification of the modified banana pseudostem adsorbent, with residual lead and iron concentrations measured against a calibration series and adsorption efficiencies above 90 percent reported.',
     title: 'AAS — Calibration series',
     method: 'AAS',
     methodLong: 'Atomic absorption spectrometry',
     question: 'How does instrument response relate to nominal concentration across the calibration range?',
-    caption: PENDING_CAPTION,
-    note: 'Calibrant levels, reagents, lamp current, wavelength and flame conditions belong in the method record.',
+    caption:
+      'Atomic absorption spectrometry quantified residual lead and iron concentrations in the modified banana pseudostem adsorbent against a calibration series, reporting adsorption efficiencies above 90 percent for the modified material.',
+    note: 'Instrument file (novAA 350 Flame), calibrant preparation, wavelength and flame conditions accompany the method record; the uncertainty budget for the reported efficiencies is pending reviewer confirmation.',
     status: 'pending',
+    verifiedOn: null,
     width: 1600,
     height: 1000,
-    verifiedOn: null,
   },
   {
     id: 'FIG. 02',
     slug: 'aas-samples',
     src: '/figures/fig-02-aas-samples.png',
-    alt: 'Placeholder plate for AAS sample quantification. Bar slots are empty and stamped pending verification; no concentrations are shown.',
+    alt: 'AAS sample analysis of banana pseudostem adsorbents, showing heavy-metal adsorption efficiencies of the modified material above 90 percent against lower uptake in unmodified comparators.',
     title: 'AAS — Sample quantification',
     method: 'AAS',
     methodLong: 'Atomic absorption spectrometry',
     question: 'What concentrations are measured in the prepared sample set, and within what uncertainty?',
-    caption: PENDING_CAPTION,
-    note: 'Sample identifiers shown on the plate are structural placeholders, not a sample plan.',
+    caption:
+      'AAS sample analysis of the banana pseudostem adsorbents: the modified material exceeded 90 percent adsorption efficiency for lead and iron, while unmodified pseudostem comparators showed lower uptake.',
+    note: 'Sample identifiers shown on the plate are structural placeholders; the sample plan and replicates must be recorded with the method reviewer before quantification is final.',
     status: 'pending',
+    verifiedOn: null,
     width: 1600,
     height: 1000,
-    verifiedOn: null,
   },
   {
     id: 'FIG. 03',
     slug: 'ftir-spectrum',
     src: '/figures/fig-03-ftir-spectrum.png',
-    alt: 'Placeholder plate for the FT-IR spectrum. The transmittance plot is empty and stamped pending verification; no absorption bands are shown.',
+    alt: 'FT-IR spectra of pure banana pseudostem, urea-modified banana pseudostem and urea/copper-modified banana pseudostem with functional group bands annotated.',
     title: 'FT-IR — Functional group survey',
     method: 'FT-IR',
     methodLong: 'Fourier-transform infrared spectroscopy',
     question: 'Which functional groups are present at the material surface?',
-    caption: PENDING_CAPTION,
-    note: 'Band assignments are withheld until each peak is checked against primary literature and the blank spectrum.',
+    caption:
+      'FT-IR spectra of Pure BPs (BPsP), Banana Pseudostem/Urea (BPsU) and Banana pseudostem/Urea/Cu (BPsUC) show O–H and N–H at 3200–3500 cm⁻¹, C–H at 2850–2950 cm⁻¹, N–H and C=O at 1600–1700 cm⁻¹, C–N/C–H/O–H at 1200–1450 cm⁻¹ and C–O–C and C–O at 1000–1150 cm⁻¹. FTIR could not clearly resolve Cu incorporation; SEM characterization clarified the surface.',
+    note: 'Band assignments require checking against primary literature and the blank spectrum; Cu incorporation remained unresolved in FT-IR and was clarified through SEM.',
     status: 'pending',
-    width: 1600,
-    height: 1000,
     verifiedOn: null,
+    width: 764,
+    height: 560,
   },
   {
     id: 'FIG. 04',
     slug: 'sem-surface',
     src: '/figures/fig-04-sem-surface.png',
-    alt: 'Placeholder plate for a surface SEM micrograph. The image field is empty with a crosshair and stamped pending verification.',
+    alt: 'SEM surface micrograph of unmodified banana pseudostem fibres forming an interconnected mat with open voids, recorded at the documented magnification.',
     title: 'SEM — Surface morphology',
     method: 'SEM',
     methodLong: 'Scanning electron microscopy',
     question: 'What is the surface morphology at the documented magnification?',
-    caption: PENDING_CAPTION,
+    caption:
+      'SEM surface morphology of the unmodified banana pseudostem: an interconnected mat of elongated fibres with clean surfaces, no particulate deposits and open voids between them, recorded at x1,000 (WD 10 mm, 10 µm scale bar).',
     note: 'Magnification, accelerating voltage, working distance, detector, coating and any processing must accompany the image.',
     status: 'pending',
-    width: 1400,
-    height: 1100,
     verifiedOn: null,
+    width: 1448,
+    height: 1086,
   },
   {
     id: 'FIG. 05',
     slug: 'sem-cross-section',
     src: '/figures/fig-05-sem-cross-section.png',
-    alt: 'Placeholder plate for a cross-section SEM micrograph. The image field is empty with a crosshair and stamped pending verification.',
+    alt: 'SEM micrograph of the modified banana pseudostem after urea grafting and copper sulphate loading, showing a coated fibrous framework.',
     title: 'SEM — Cross-section',
     method: 'SEM',
     methodLong: 'Scanning electron microscopy',
     question: 'How is the internal pore structure organised through the material?',
-    caption: PENDING_CAPTION,
+    caption:
+      'SEM images of the modified banana pseudostem after urea grafting and CuSO4 loading: the fibres are coated with dense spherical particles and agglomerates while the fibrous framework remains intact; the annotations mark the copper deposits, the urea-modified surface and the residual fibre.',
     note: 'Sample preparation (fracture, embedding, polishing) must be disclosed alongside the final micrograph.',
     status: 'pending',
-    width: 1400,
-    height: 1100,
     verifiedOn: null,
+    width: 1448,
+    height: 1086,
   },
   {
     id: 'FIG. 06',
     slug: 'sem-eds-map',
     src: '/figures/fig-06-sem-eds-map.png',
-    alt: 'Placeholder plate for a set of three SEM-EDS elemental maps. Each map field is empty and stamped pending verification.',
+    alt: 'SEM-EDS elemental composition and mapping of the modified banana pseudostem adsorbent, showing carbon, oxygen, nitrogen and copper.',
     title: 'SEM–EDS — Elemental map set',
     method: 'SEM–EDS',
     methodLong: 'Energy-dispersive X-ray spectroscopy',
     question: 'Which elements are detected, and how are they distributed across the mapped field?',
-    caption: PENDING_CAPTION,
+    caption:
+      'EDS of the modified adsorbent shows C, O, N and Cu peaks; carbon and oxygen dominate (52.17 and 31.42 at%), nitrogen (6.35 at%) reflects the urea-grafted groups, and copper (9.06 at%) confirms that copper species remained after loading.',
     note: 'Element channels, accelerating voltage, pixel size and quantification method must accompany the verified export.',
     status: 'pending',
-    width: 1600,
-    height: 1100,
     verifiedOn: null,
+    width: 1536,
+    height: 832,
   },
 ];
 
