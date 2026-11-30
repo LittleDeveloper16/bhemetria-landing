@@ -78,7 +78,7 @@ Assets are local, WebP where a raster placeholder is used, and never remote.
 
 | Filename | Status | Expected content | Source / owner | Target section |
 | --- | --- | --- | --- | --- |
-| `team/team-photo-placeholder.webp` | PLACEHOLDER | Research team photograph | Generated locally | The Team |
+| `/research/team-picture.jpg` | PLACEHOLDER (pending verification) | Research team photograph | Research team (`Research Assets/Team picture.jpeg`) | The Team |
 | `team/member-placeholder.webp` | PLACEHOLDER | Individual member portrait | Generated locally | The Team |
 
 ## Regeneration
@@ -96,7 +96,7 @@ The script writes the WebP placeholders and copies the branding files into
 | --- | --- | --- | --- | --- |
 | `../../Research Assets/BHEMETRIA_I2ASPO.docx` | VERIFIED | Original submitted research paper | Research team | Scientific source of truth |
 | `../../public/figures/*.png` | PLACEHOLDER | Stamped dossier plates (AAS, FT-IR, SEM, SEM–EDS) | Generated via `scripts/make-placeholders.py` | Research Results |
-| `../../public/research/*.{png,jpeg,jpg}` | PLACEHOLDER (pending verification) | Real research exports supplied by the team (SEM, FT-IR, SEM–EDS, background, BPs material, product concept) | Research team | Research Results |
+| `../../public/research/*.{png,jpeg,jpg}` | PLACEHOLDER (pending verification) | Real research exports supplied by the team (SEM, FT-IR, SEM–EDS, background, BPs material, product concept, team photograph) | Research team | Research Results, The Team |
 
 ## Integrity
 
