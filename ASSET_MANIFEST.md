@@ -96,7 +96,7 @@ The script writes the WebP placeholders and copies the branding files into
 | --- | --- | --- | --- | --- |
 | `../../Research Assets/BHEMETRIA_I2ASPO.docx` | VERIFIED | Original submitted research paper | Research team | Scientific source of truth |
 | `../../public/figures/*.png` | PLACEHOLDER | Stamped dossier plates (AAS, FT-IR, SEM, SEM–EDS) | Generated via `scripts/make-placeholders.py` | Research Results |
-| `../../public/research/*.{png,jpeg,jpg}` | PLACEHOLDER (pending verification) | Real research exports supplied by the team (SEM, FT-IR, SEM–EDS, background, BPs material, product concept, team photograph) | Research team | Research Results, The Team |
+| `../../public/research/*.{png,jpeg,jpg}` | PLACEHOLDER (pending verification) | Real research exports supplied by the team (SEM, FT-IR, SEM–EDS, background, BPs material, product concept, team photograph, AAS adsorption charts) | Research team | Research Results, The Team |
 
 ## Integrity
 

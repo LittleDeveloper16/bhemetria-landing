@@ -497,6 +497,44 @@ const heroStatus = heroFigure?.status ?? 'pending';
           </div>
         </div>
 
+        <!-- Submitted AAS adsorption figures (research assets) -->
+        <div class="mt-10 grid gap-6 border-t border-line pt-8 md:grid-cols-2">
+          <figure class="group">
+            <div class="plate plate-frame reg-marks overflow-hidden border border-line">
+              <img
+                src="/research/adsorption-pb.png"
+                alt="Submitted figure: lead ion adsorption (Pb²⁺) — residual concentration against contact time with linear regression"
+                width={747}
+                height={460}
+                loading="lazy"
+                class="block w-full bg-paper-deep transition-transform duration-500 group-hover:scale-[1.008]"
+                style="aspect-ratio:747 / 460;"
+              />
+            </div>
+            <figcaption class="mt-3 flex flex-wrap items-baseline justify-between gap-3">
+              <p class="text-[0.875rem] leading-snug text-ink">Lead ion adsorption (Pb²⁺) — submitted figure</p>
+              <span class="font-mono text-[0.5625rem] uppercase tracking-[0.07em] text-muted">R² = 0.9924</span>
+            </figcaption>
+          </figure>
+          <figure class="group">
+            <div class="plate plate-frame reg-marks overflow-hidden border border-line">
+              <img
+                src="/research/adsorption-fe.png"
+                alt="Submitted figure: iron ion adsorption (Fe³⁺) — residual concentration against contact time with linear regression"
+                width={746}
+                height={454}
+                loading="lazy"
+                class="block w-full bg-paper-deep transition-transform duration-500 group-hover:scale-[1.008]"
+                style="aspect-ratio:746 / 454;"
+              />
+            </div>
+            <figcaption class="mt-3 flex flex-wrap items-baseline justify-between gap-3">
+              <p class="text-[0.875rem] leading-snug text-ink">Iron ion adsorption (Fe³⁺) — submitted figure</p>
+              <span class="font-mono text-[0.5625rem] uppercase tracking-[0.07em] text-muted">R² = 0.9966</span>
+            </figcaption>
+          </figure>
+        </div>
+
         <div class="mt-8 grid gap-10 border-t border-line pt-6 md:grid-cols-2">
           <div>
             <p class="kicker">Reported interpretation</p>
