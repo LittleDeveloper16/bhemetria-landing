@@ -1,8 +1,8 @@
 # BHEMETRIA Research — Asset Manifest
 
-All visual assets for the single-page landing website live under `public/assets/` and
-are organised by section. Assets are local, WebP where a raster placeholder is used,
-and never remote.
+All visual assets for the single-page landing website live under `public/assets/` (generated
+placeholders) and `public/research/` (research documentation assets supplied by the team).
+Assets are local, WebP where a raster placeholder is used, and never remote.
 
 ## Status legend
 
@@ -22,13 +22,13 @@ and never remote.
 
 | Filename | Status | Expected content | Source / owner | Target section |
 | --- | --- | --- | --- | --- |
-| `hero/hero-placeholder.webp` | PLACEHOLDER | Editorial banana-pseudostem material plate | Generated locally | Hero |
+| `/research/sem-unmodified.png` | PLACEHOLDER (pending verification) | SEM surface micrograph of unmodified banana pseudostem (Plate 04 / surface) | Research team (instrument export) | Hero |
 
 ## About
 
 | Filename | Status | Expected content | Source / owner | Target section |
 | --- | --- | --- | --- | --- |
-| `about/about-placeholder.webp` | PLACEHOLDER | Material photography placeholder | Generated locally | About BHEMETRIA |
+| `/research/bps-modified.jpg` | PLACEHOLDER (pending verification) | Modified banana pseudostem (BPs) material photograph | Research team | About BHEMETRIA |
 
 ## Problem
 
@@ -40,9 +40,9 @@ and never remote.
 
 | Filename | Status | Expected content | Source / owner | Target section |
 | --- | --- | --- | --- | --- |
-| `innovation/banana-pseudostem-placeholder.webp` | PLACEHOLDER | Unmodified banana pseudostem fibres | Generated locally | Our Innovation |
-| `innovation/modified-material-placeholder.webp` | PLACEHOLDER | Modified banana pseudostem (urea + CuSO₄) | Generated locally | Our Innovation |
-| `innovation/product-concept-placeholder.webp` | CONCEPT | BHEMETRIA filter pouch concept render | Generated locally | Our Innovation |
+| `/research/sem-unmodified.png` | PLACEHOLDER (pending verification) | Unmodified banana pseudostem fibres — SEM micrograph | Research team (instrument export) | Our Innovation |
+| `/research/sem-modified.png` | PLACEHOLDER (pending verification) | Modified banana pseudostem (urea + CuSO₄) — SEM micrograph | Research team (instrument export) | Our Innovation |
+| `/research/produk.jpg` | CONCEPT | BHEMETRIA filter pouch concept render | Research team | Our Innovation |
 
 ## Process
 
@@ -96,6 +96,7 @@ The script writes the WebP placeholders and copies the branding files into
 | --- | --- | --- | --- | --- |
 | `../../Research Assets/BHEMETRIA_I2ASPO.docx` | VERIFIED | Original submitted research paper | Research team | Scientific source of truth |
 | `../../public/figures/*.png` | PLACEHOLDER | Stamped dossier plates (AAS, FT-IR, SEM, SEM–EDS) | Generated via `scripts/make-placeholders.py` | Research Results |
+| `../../public/research/*.{png,jpeg,jpg}` | PLACEHOLDER (pending verification) | Real research exports supplied by the team (SEM, FT-IR, SEM–EDS, background, BPs material, product concept) | Research team | Research Results |
 
 ## Integrity
 
