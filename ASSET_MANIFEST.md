@@ -72,7 +72,7 @@ Assets are local, WebP where a raster placeholder is used, and never remote.
 
 | Filename | Status | Expected content | Source / owner | Target section |
 | --- | --- | --- | --- | --- |
-| `research/antibacterial/antibacterial-placeholder.webp` | PLACEHOLDER | Well-diffusion antibacterial assay plate | Generated locally | Research Results · Antibacterial evaluation |
+| `/research/antibacterial-plate.png` | PLACEHOLDER (pending verification) | Well-diffusion antibacterial assay plate photograph (four samples a–d) | Research team (`Research Assets/a (1).png`) | Research Results · Antibacterial evaluation |
 
 ## Team
 
