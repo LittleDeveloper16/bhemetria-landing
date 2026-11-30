@@ -10,22 +10,6 @@ interface Props {
   figures: ResearchFigure[];
 }
 
-function StatusTag({ status }: { status: ResearchFigure['status'] }) {
-  const pending = status === 'pending';
-  return (
-    <span
-      className={`inline-flex items-center gap-1.5 border px-2 py-1 font-mono text-[0.5625rem] uppercase tracking-[0.08em] ${
-        pending
-          ? 'border-[#c9a273]/50 bg-[#f0e3d0] text-[#7a4a1c]'
-          : 'border-forest-600/40 bg-sage-200/60 text-forest-700'
-      }`}
-    >
-      <span className={`h-1 w-1 rounded-full ${pending ? 'bg-[#9a5f26]' : 'bg-forest-600'}`} />
-      {pending ? 'Pending verification' : 'Verified'}
-    </span>
-  );
-}
-
 export default function FigureGallery({ figures }: Props) {
   const [filter, setFilter] = useState<MethodFilter>('All');
   const [activeSlug, setActiveSlug] = useState<string | null>(null);
@@ -80,7 +64,7 @@ export default function FigureGallery({ figures }: Props) {
           })}
         </div>
         <p className="font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-muted" aria-live="polite">
-          {visible.length} plate{visible.length === 1 ? '' : 's'} shown · all pending
+          {visible.length} plate{visible.length === 1 ? '' : 's'} shown
         </p>
       </div>
 
@@ -97,8 +81,7 @@ export default function FigureGallery({ figures }: Props) {
               >
                 <span className="sr-only">Open larger view: </span>
                 <span className="mb-2 flex items-center justify-between gap-3 border-b border-line pb-2">
-                  <span className="font-mono text-[0.625rem] tracking-[0.1em] text-pending">{figure.id}</span>
-                  <StatusTag status={figure.status} />
+                  <span className="font-mono text-[0.625rem] tracking-[0.1em] text-muted">{figure.id}</span>
                 </span>
                 <span className="plate plate-frame reg-marks relative block overflow-hidden">
                   <img
@@ -147,8 +130,7 @@ export default function FigureGallery({ figures }: Props) {
           <div>
             <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-line bg-paper/95 px-4 py-3 backdrop-blur sm:px-6">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="font-mono text-[0.625rem] tracking-[0.1em] text-pending">{active.id}</span>
-                <StatusTag status={active.status} />
+                <span className="font-mono text-[0.625rem] tracking-[0.1em] text-muted">{active.id}</span>
               </div>
               <button
                 type="button"
@@ -180,8 +162,8 @@ export default function FigureGallery({ figures }: Props) {
                     {active.title}
                   </h2>
                   <p className="mt-2 text-[0.875rem] leading-relaxed text-ink-soft">{active.caption}</p>
-                  <p className="mt-3 border-l-2 border-pending pl-3 text-[0.75rem] leading-relaxed text-ink-soft">
-                    <span className="font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-pending">
+                  <p className="mt-3 border-l-2 border-line pl-3 text-[0.75rem] leading-relaxed text-ink-soft">
+                    <span className="font-mono text-[0.5625rem] uppercase tracking-[0.08em] text-muted">
                       Note ·
                     </span>{' '}
                     {active.note}

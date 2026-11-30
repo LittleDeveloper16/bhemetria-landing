@@ -490,7 +490,7 @@ export interface TeamMember {
   name: string;
   role: string;
   affiliation: string;
-  status: string;
+  status?: string;
 }
 
 /** Research team compiled in the submitted paper (Ch. front matter). */
@@ -499,37 +499,31 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Hafizh Nur Muttaqy',
     role: 'Research Leader',
     affiliation: 'MTs Kafila International Islamic School Jakarta',
-    status: 'Profile pending',
   },
   {
     name: 'Fayyadzh Ziqri Nur Rohim',
     role: 'Creative Crew',
     affiliation: 'MTs Kafila International Islamic School Jakarta',
-    status: 'Profile pending',
   },
   {
     name: 'Muhammad Ilham',
     role: 'Data Processor',
     affiliation: 'MTs Kafila International Islamic School Jakarta',
-    status: 'Profile pending',
   },
   {
     name: 'Muhammad Nabil Al Hamdi',
     role: 'Creative Crew',
     affiliation: 'MTs Kafila International Islamic School Jakarta',
-    status: 'Profile pending',
   },
   {
     name: 'Muhammad Zafran Alwy',
     role: 'Vice Leader',
     affiliation: 'MTs Kafila International Islamic School Jakarta',
-    status: 'Profile pending',
   },
   {
     name: 'Shaquelle Ayyaaah Arrasy',
     role: 'Main Experimenter',
     affiliation: 'MTs Kafila International Islamic School Jakarta',
-    status: 'Profile pending',
   },
 ];
 
