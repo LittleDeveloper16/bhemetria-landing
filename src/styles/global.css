@@ -9,41 +9,45 @@
   --font-display: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", monospace;
 
-  /* Paper + ink */
-  --color-paper: #f5f3ea;
-  --color-paper-raised: #faf8f1;
-  --color-paper-deep: #ece8db;
-  --color-ink: #14231d;
-  --color-ink-soft: #3f4f46;
-  --color-muted: #55665c;
-  --color-line: #d8d4c4;
-  --color-line-strong: #b7b3a1;
+  /* ---------------------------------------------------------------------------
+     BHEMETRIA Research — design tokens
+     PRD palette: primary #123D2B · secondary #315F46 · sage #A8C3A0 · accent
+     #C6E86B · background #F7F8F3 · text #202820
+     ------------------------------------------------------------------------- */
+  --color-paper: #f7f8f3;
+  --color-paper-raised: #fcfcf7;
+  --color-paper-deep: #eceee4;
+  --color-ink: #202820;
+  --color-ink-soft: #47523f;
+  --color-muted: #5c6758;
+  --color-line: #dee1d6;
+  --color-line-strong: #c3c8b6;
 
-  /* Forest */
-  --color-forest-950: #071a13;
-  --color-forest-900: #0b241a;
-  --color-forest-800: #103025;
-  --color-forest-700: #174533;
-  --color-forest-600: #1f5942;
-  --color-forest-500: #2a6b52;
-  --color-forest-400: #4c8570;
+  /* Forest — anchored on the PRD primary #123D2B */
+  --color-forest-950: #0c231a;
+  --color-forest-900: #123d2b;
+  --color-forest-800: #1b4a37;
+  --color-forest-700: #256047;
+  --color-forest-600: #315f46;
+  --color-forest-500: #3f7358;
+  --color-forest-400: #5d8b74;
 
   /* Sage */
-  --color-sage-200: #dde4d8;
-  --color-sage-300: #c6d1c1;
-  --color-sage-400: #a9bbaa;
-  --color-sage-500: #8ba38d;
-  --color-sage-600: #6d8872;
+  --color-sage-200: #e2e8dc;
+  --color-sage-300: #cbd8c6;
+  --color-sage-400: #a8c3a0;
+  --color-sage-500: #8ca68d;
+  --color-sage-600: #6e8a6f;
 
-  /* Lime accent — use sparingly */
-  --color-lime-200: #e6f7b4;
-  --color-lime-300: #d9f08c;
-  --color-lime-400: #cbe96e;
-  --color-lime-500: #b3d253;
+  /* Lime accent */
+  --color-lime-200: #dcefa6;
+  --color-lime-300: #c6e86b;
+  --color-lime-400: #d7ec8d;
+  --color-lime-500: #b3da58;
 
   /* Status */
-  --color-pending: #8a4f1b;
-  --color-pending-bg: #f0e3d0;
+  --color-pending: #8a5a1c;
+  --color-pending-bg: #f1e4d2;
 
   --shadow-plate: 0 1px 0 color-mix(in srgb, var(--color-ink) 6%, transparent),
     0 18px 40px -32px color-mix(in srgb, var(--color-forest-900) 60%, transparent);

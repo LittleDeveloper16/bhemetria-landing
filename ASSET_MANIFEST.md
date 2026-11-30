@@ -1,0 +1,104 @@
+# BHEMETRIA Research — Asset Manifest
+
+All visual assets for the single-page landing website live under `public/assets/` and
+are organised by section. Assets are local, WebP where a raster placeholder is used,
+and never remote.
+
+## Status legend
+
+- `PLACEHOLDER` — Temporary visual for layout development. Must be replaced by verified
+  research documentation before publication.
+- `VERIFIED` — Actual research documentation (instrument export, photograph or figure).
+- `CONCEPT` — Proposed product or mechanism visualisation. Not a validated commercial product.
+
+## Branding
+
+| Filename | Status | Expected content | Source / owner | Target section |
+| --- | --- | --- | --- | --- |
+| `brand/logo.svg` | PLACEHOLDER (SVG lockup) | Wordmark + strata mark | Generated from `Research Assets/LOGO.png` via `scripts/generate-brand.py` | Global |
+| `brand/favicon.svg` | PLACEHOLDER (SVG mark) | Favicon mark | Generated from `Research Assets/LOGO.png` via `scripts/generate-brand.py` | Global |
+
+## Hero
+
+| Filename | Status | Expected content | Source / owner | Target section |
+| --- | --- | --- | --- | --- |
+| `hero/hero-placeholder.webp` | PLACEHOLDER | Editorial banana-pseudostem material plate | Generated locally | Hero |
+
+## About
+
+| Filename | Status | Expected content | Source / owner | Target section |
+| --- | --- | --- | --- | --- |
+| `about/about-placeholder.webp` | PLACEHOLDER | Material photography placeholder | Generated locally | About BHEMETRIA |
+
+## Problem
+
+| Filename | Status | Expected content | Source / owner | Target section |
+| --- | --- | --- | --- | --- |
+| `problem/problem-placeholder.webp` | PLACEHOLDER | Environmental contamination visual | Generated locally | The Problem |
+
+## Innovation
+
+| Filename | Status | Expected content | Source / owner | Target section |
+| --- | --- | --- | --- | --- |
+| `innovation/banana-pseudostem-placeholder.webp` | PLACEHOLDER | Unmodified banana pseudostem fibres | Generated locally | Our Innovation |
+| `innovation/modified-material-placeholder.webp` | PLACEHOLDER | Modified banana pseudostem (urea + CuSO₄) | Generated locally | Our Innovation |
+| `innovation/product-concept-placeholder.webp` | CONCEPT | BHEMETRIA filter pouch concept render | Generated locally | Our Innovation |
+
+## Process
+
+| Filename | Status | Expected content | Source / owner | Target section |
+| --- | --- | --- | --- | --- |
+| `process/preparation-placeholder.webp` | PLACEHOLDER | Pseudostem preparation stage | Generated locally | How It Works |
+| `process/modification-placeholder.webp` | PLACEHOLDER | Urea / CuSO₄ modification stage | Generated locally | How It Works |
+| `process/testing-placeholder.webp` | PLACEHOLDER | Adsorption / antibacterial testing stage | Generated locally | How It Works |
+
+## Research
+
+### Adsorption
+
+| Filename | Status | Expected content | Source / owner | Target section |
+| --- | --- | --- | --- | --- |
+| `research/adsorption/pb-results-placeholder.webp` | PLACEHOLDER | Pb adsorption result plate | Generated locally | Research Results · Heavy metal adsorption |
+| `research/adsorption/fe-results-placeholder.webp` | PLACEHOLDER | Fe adsorption result plate | Generated locally | Research Results · Heavy metal adsorption |
+
+### Characterization
+
+| Filename | Status | Expected content | Source / owner | Target section |
+| --- | --- | --- | --- | --- |
+| `research/characterization/ftir-placeholder.webp` | PLACEHOLDER | FT-IR spectrum placeholder | Generated locally | Research Results · Material characterization |
+| `research/characterization/sem-placeholder.webp` | PLACEHOLDER | SEM micrograph placeholder | Generated locally | Research Results · Material characterization |
+
+### Antibacterial
+
+| Filename | Status | Expected content | Source / owner | Target section |
+| --- | --- | --- | --- | --- |
+| `research/antibacterial/antibacterial-placeholder.webp` | PLACEHOLDER | Well-diffusion antibacterial assay plate | Generated locally | Research Results · Antibacterial evaluation |
+
+## Team
+
+| Filename | Status | Expected content | Source / owner | Target section |
+| --- | --- | --- | --- | --- |
+| `team/team-photo-placeholder.webp` | PLACEHOLDER | Research team photograph | Generated locally | The Team |
+| `team/member-placeholder.webp` | PLACEHOLDER | Individual member portrait | Generated locally | The Team |
+
+## Regeneration
+
+```bash
+python3 scripts/generate-asset-placeholders.py
+```
+
+The script writes the WebP placeholders and copies the branding files into
+`public/assets/`.
+
+## Research documentation assets (source, not section placeholders)
+
+| Filename | Status | Expected content | Source / owner | Target section |
+| --- | --- | --- | --- | --- |
+| `../../Research Assets/BHEMETRIA_I2ASPO.docx` | VERIFIED | Original submitted research paper | Research team | Scientific source of truth |
+| `../../public/figures/*.png` | PLACEHOLDER | Stamped dossier plates (AAS, FT-IR, SEM, SEM–EDS) | Generated via `scripts/make-placeholders.py` | Research Results |
+
+## Integrity
+
+- No asset under `public/assets/` is a fabricated measurement; placeholders are
+  labelled and must not be cited as experimental evidence.
+- No remote image URLs are used as permanent dependencies.

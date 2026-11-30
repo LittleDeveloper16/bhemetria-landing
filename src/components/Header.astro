@@ -2,6 +2,7 @@
 /**
  * Site header: meta strip + sticky primary navigation.
  * Mobile navigation is a native <details> disclosure (works without JS).
+ * Single-page anchors scroll to the in-page sections.
  */
 import { NAV, SITE } from '../data/site';
 import Logo from './Logo.astro';
@@ -9,7 +10,9 @@ import Icon from './Icon.astro';
 
 const normalize = (p: string) => p.replace(/\/+$/, '') || '/';
 const path = normalize(Astro.url.pathname);
-const isActive = (href: string) => normalize(href) === path;
+/** Current in-page section id for anchor navigation (single-page site). */
+const sectionId = path === '/' ? 'home' : path.slice(1);
+const isActive = (href: string) => (href.startsWith('#') ? sectionId === href.slice(1) : normalize(href) === path);
 ---
 
 <div class="border-b border-line bg-forest-950 text-paper">
@@ -43,13 +46,8 @@ const isActive = (href: string) => normalize(href) === path;
             <li>
               <a
                 href={item.href}
-                aria-current={isActive(item.href) ? 'page' : undefined}
-                class:list={[
-                  'group relative block py-2 font-mono text-[0.625rem] uppercase tracking-[0.1em] transition-colors',
-                  isActive(item.href)
-                    ? 'text-forest-800'
-                    : 'text-muted hover:text-forest-700',
-                ]}
+                aria-current={isActive(item.href) ? 'true' : undefined}
+                class:list="group relative block py-2 font-mono text-[0.625rem] uppercase tracking-[0.1em] transition-colors hover:text-forest-700"
               >
                 {item.label}
                 <span
@@ -57,7 +55,8 @@ const isActive = (href: string) => normalize(href) === path;
                     'absolute inset-x-0 -bottom-px h-px bg-forest-700 transition-opacity',
                     isActive(item.href) ? 'opacity-100' : 'opacity-0 group-hover:opacity-40',
                   ]}
-                />
+                  aria-hidden="true"
+                ></span>
               </a>
             </li>
           ))
@@ -67,7 +66,7 @@ const isActive = (href: string) => normalize(href) === path;
 
     <div class="flex items-center gap-3">
       <a
-        href="/research/"
+        href="#research"
         class="hidden items-center gap-2 border border-line-strong px-3 py-2 font-mono text-[0.625rem] uppercase tracking-[0.1em] text-ink transition-colors hover:border-forest-700 hover:bg-sage-200/40 lg:inline-flex"
       >
         Evidence register
@@ -94,11 +93,7 @@ const isActive = (href: string) => normalize(href) === path;
                   <li>
                     <a
                       href={item.href}
-                      aria-current={isActive(item.href) ? 'page' : undefined}
-                      class:list={[
-                        'flex items-center justify-between gap-4 px-4 py-3 transition-colors',
-                        isActive(item.href) ? 'bg-sage-200/50' : 'hover:bg-paper-deep/70',
-                      ]}
+                      class="flex items-center justify-between gap-4 px-4 py-3 transition-colors hover:bg-paper-deep/70"
                     >
                       <span class="flex items-baseline gap-3">
                         <span class="mono text-[0.5625rem] text-muted">{item.index}</span>

@@ -1,121 +1,64 @@
 ---
+/**
+ * BHEMETRIA Research — single-page landing website.
+ * Route: `/` · All eight sections live on this one page.
+ */
 import BaseLayout from '../components/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import SectionHead from '../components/SectionHead.astro';
-import Figure from '../components/Figure.astro';
 import IntegrityNote from '../components/IntegrityNote.astro';
 import CtaBand from '../components/CtaBand.astro';
 import ArrowLink from '../components/ArrowLink.astro';
 import StatusChip from '../components/StatusChip.astro';
+import FigureGallery from '../components/islands/FigureGallery.tsx';
+import ResearchChart from '../components/islands/ResearchChart.tsx';
 import { SITE, CTAS } from '../data/site';
-import { FIGURES, FIGURE_STATS, METHODS } from '../data/research';
+import { FIGURES, ADSORPTION_SERIES, ADSORPTION_CONDITIONS, ANTIBACTERIAL_RESULTS, FIGURE_STATS } from '../data/research';
+import { PROBLEM_STATS, INNOVATION_STEPS, PROCESS_STAGES, TEAM_MEMBERS } from '../data/content';
 
-const heroPlate = FIGURES[3];
-const previewFigures = [FIGURES[0], FIGURES[2], FIGURES[5]];
+const characterizationFigures = FIGURES.filter(
+  (f) => f.method === 'SEM' || f.method === 'FT-IR' || f.method === 'SEM–EDS',
+);
 
-const indexLinks = [
-  {
-    index: '02',
-    label: 'Product',
-    href: '/product/',
-    desc: 'The treatment concept, its boundaries and design targets.',
-  },
-  {
-    index: '03',
-    label: 'Technology',
-    href: '/technology/',
-    desc: 'Material architecture and mechanism hypotheses.',
-  },
-  {
-    index: '04',
-    label: 'Methodology',
-    href: '/methodology/',
-    desc: 'Instruments, protocol and data-integrity rules.',
-  },
-  {
-    index: '05',
-    label: 'Research',
-    href: '/research/',
-    desc: 'Six plates and the current evidence register.',
-  },
-];
-
-const workstreams = [
-  {
-    index: '01',
-    title: 'Material',
-    body: 'A low-impact precursor, processed into a porous adsorbent. Feedstock, chemistry and structure are treated as variables to be measured — not assumed.',
-    href: '/technology/',
-    link: 'Material architecture',
-    icon: 'layers' as const,
-  },
-  {
-    index: '02',
-    title: 'Method',
-    body: 'AAS quantifies. FT-IR identifies surface groups. SEM and SEM–EDS describe structure and elemental distribution. Each output is registered.',
-    href: '/methodology/',
-    link: 'Analytical workflow',
-    icon: 'microscope' as const,
-  },
-  {
-    index: '03',
-    title: 'Evidence',
-    body: 'Every figure on this site carries a status. Nothing is described as a result until raw data, metadata and review exist together.',
-    href: '/research/',
-    link: 'Evidence register',
-    icon: 'shield' as const,
-  },
-];
-
-const methodPoints = [
-  { id: '01', title: 'Design', note: 'Question and acceptance criteria first.' },
-  { id: '02', title: 'Characterise', note: 'Structure and surface, with metadata.' },
-  { id: '03', title: 'Quantify', note: 'Calibration, blanks and replicates.' },
-  { id: '04', title: 'Report', note: 'Figure, uncertainty and limitation together.' },
-];
-
-const nonClaims = [
-  'That the material is safe to drink, or makes water potable.',
-  'That a removal efficiency, capacity or cost advantage has been achieved.',
-  'That field performance matches bench behaviour.',
-  'That any green, circular or low-carbon benefit is proven.',
-];
+const heroFigure = FIGURES.find((f) => f.slug === 'sem-surface');
+const heroStatus = heroFigure?.status ?? 'pending';
 ---
 
 <BaseLayout
-  title="Material-led water research"
+  title="BHEMETRIA Research"
   description={SITE.description}
 >
-  <!-- HERO -->
-  <section class="relative overflow-hidden border-b border-line">
+  <!-- ============================================================
+       SECTION 01 — HERO
+       ============================================================ -->
+  <section id="home" class="relative overflow-hidden border-b border-line scroll-mt-20">
     <div class="pointer-events-none absolute inset-0 hairline-columns opacity-40" aria-hidden="true"></div>
     <div class="shell relative pb-14 pt-12 md:pb-20 md:pt-16">
       <div class="grid items-start gap-14 lg:grid-cols-12 lg:gap-10">
         <div class="lg:col-span-7">
           <div class="reveal flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span class="kicker text-forest-600">01 / Research dossier</span>
+            <span class="kicker text-forest-600">BHEMETRIA Research</span>
             <span class="h-px w-8 bg-line-strong" aria-hidden="true"></span>
             <span class="kicker">Edition {SITE.edition} · {SITE.programme}</span>
           </div>
 
-          <h1 class="display reveal reveal-delay-1 mt-7 max-w-[13ch] text-ink">
-            Water, treated as a <span class="relative whitespace-nowrap text-forest-700">material
+          <h1 class="display reveal reveal-delay-1 mt-7 max-w-[14ch] text-ink">
+            Turning agricultural waste into
+            <span class="relative whitespace-nowrap text-forest-700">environmental
               <span class="absolute inset-x-0 bottom-[0.08em] -z-10 h-[0.16em] bg-lime-300/80" aria-hidden="true"></span>
-            </span> problem.
-          </h1>
+            </span> innovation.</h1>
 
           <p class="reveal reveal-delay-2 mt-7 max-w-[47ch] text-[1.0625rem] leading-[1.65] text-ink-soft">
-            BHEMETRIA Research is a material-led investigation into sustainable water
-            treatment: a porous adsorbent, characterised by instrument data, and presented
-            with its uncertainty intact.
+            BHEMETRIA explores the potential of modified banana pseudostem as a sustainable
+            material for heavy metal adsorption and antibacterial applications.
           </p>
 
           <div class="reveal reveal-delay-3 mt-9 flex flex-wrap items-center gap-3">
             <a href={CTAS.research.href} class="btn btn-primary">
-              Read the research
+              Explore Our Research
               <Icon name="arrow-right" size={14} />
             </a>
-            <a href="/technology/" class="btn btn-ghost">How it works</a>
+            <a href={CTAS.innovation.href} class="btn btn-ghost">Discover the Innovation</a>
           </div>
 
           <div class="reveal reveal-delay-3 mt-12 grid max-w-xl grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-5 sm:grid-cols-4">
@@ -128,8 +71,8 @@ const nonClaims = [
               <p class="label mt-1.5 text-muted">Verified</p>
             </div>
             <div>
-              <p class="mono text-[1.35rem] leading-none text-ink">{String(METHODS.length).padStart(2, '0')}</p>
-              <p class="label mt-1.5 text-muted">Methods</p>
+              <p class="mono text-[1.35rem] leading-none text-ink">{String(Object.keys(ADSORPTION_SERIES).length).padStart(2, '0')}</p>
+              <p class="label mt-1.5 text-muted">Reported metals</p>
             </div>
             <div>
               <p class="mono text-[1.35rem] leading-none text-ink">2026</p>
@@ -145,21 +88,21 @@ const nonClaims = [
             <div class="plate">
               <div class="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
                 <p class="font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-muted">
-                  Plate 04 / surface
+                  Plate {String(4).padStart(2, '0')} / surface
                 </p>
-                <StatusChip status={heroPlate.status} label="Pending" />
+                <StatusChip status={heroStatus} label="Pending" />
               </div>
               <div class="p-3">
                 <div class="plate-frame reg-marks overflow-hidden border border-line">
                   <img
-                    src={heroPlate.src}
-                    alt={heroPlate.alt}
-                    width={heroPlate.width}
-                    height={heroPlate.height}
+                    src="/assets/hero/hero-placeholder.webp"
+                    alt="BHEMETRIA banana pseudostem material placeholder plate"
+                    width={1448}
+                    height={1086}
                     loading="eager"
                     fetchpriority="high"
                     class="block w-full bg-paper-deep"
-                    style={`aspect-ratio:${heroPlate.width} / ${heroPlate.height};`}
+                    style="aspect-ratio:1448 / 1086;"
                   />
                 </div>
               </div>
@@ -178,10 +121,10 @@ const nonClaims = [
                 </div>
               </dl>
               <a
-                href={`/research/#${heroPlate.slug}`}
+                href="#research"
                 class="flex items-center justify-between gap-3 border-t border-line px-4 py-3 font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-forest-700 transition-colors hover:bg-sage-200/40"
               >
-                Open plate 04 in the register
+                Open the evidence register
                 <Icon name="arrow-up-right" size={12} />
               </a>
             </div>
@@ -196,218 +139,472 @@ const nonClaims = [
     </div>
   </section>
 
-  <!-- DOSSIER INDEX -->
-  <section id="index" aria-labelledby="index-heading" class="border-b border-line">
-    <h2 id="index-heading" class="sr-only">Dossier index</h2>
-    <div class="shell">
-      <ul class="grid divide-y divide-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
-        {
-          indexLinks.map((item) => (
-            <li class="lg:first:pl-0">
-              <a href={item.href} class="group flex h-full flex-col gap-3 py-6 transition-colors hover:bg-paper-deep/50 sm:px-5 lg:px-6 lg:first:pl-0">
-                <span class="flex items-baseline justify-between">
-                  <span class="numeral">{item.index}</span>
-                  <Icon name="arrow-up-right" size={14} class="text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-forest-700" />
-                </span>
-                <span class="font-display text-[1.1rem] font-medium tracking-[-0.02em] text-ink group-hover:text-forest-700">{item.label}</span>
-                <span class="text-[0.8125rem] leading-relaxed text-muted">{item.desc}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <!-- PREMISE -->
-  <section class="border-b border-line">
+  <!-- ============================================================
+       SECTION 02 — ABOUT BHEMETRIA
+       ============================================================ -->
+  <section id="about" class="scroll-mt-20 border-b border-line">
     <div class="shell py-16 md:py-24">
       <SectionHead
         index="02"
-        kicker="Premise"
-        title="Most water problems are framed as chemistry. We treat them as design problems."
-        lead="A material either works under stated conditions or it does not. The work is to define those conditions precisely enough that the answer can be checked."
+        kicker="About"
+        title="What BHEMETRIA is."
+        lead="A material-led research project that turns an abundant agricultural residue into an adsorbent capable of heavy metal uptake and bacterial inactivation."
       />
 
       <div class="mt-12 grid gap-10 border-t border-line pt-10 md:grid-cols-12">
-        <div class="md:col-span-4">
-          <div class="bg-forest-900 p-6 text-paper">
-            <p class="kicker !text-lime-300">Research question</p>
-            <p class="mt-4 font-display text-[1.3rem] font-medium leading-[1.3] tracking-[-0.025em]">
-              Can a low-impact material remove target contaminants reproducibly — and prove it?
-            </p>
-            <div class="mt-6 flex items-center gap-2 border-t border-paper/15 pt-4">
-              <span class="dot bg-lime-300"></span>
-              <span class="font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-sage-300">Status · open</span>
+        <div class="md:col-span-5">
+          <div class="plate p-6">
+            <div class="plate-frame reg-marks overflow-hidden border border-line">
+              <img
+                src="/assets/about/about-placeholder.webp"
+                alt="Banana pseudostem research material placeholder"
+                width={1448}
+                height={1086}
+                loading="lazy"
+                class="block w-full bg-paper-deep"
+                style="aspect-ratio:1448 / 1086;"
+              />
             </div>
+            <p class="mt-4 font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.07em] text-muted">
+              Modified banana pseudostem (BPs) — placeholder material photography
+            </p>
           </div>
         </div>
 
-        <div class="md:col-span-8 md:pl-8">
-          <p class="max-w-[36ch] font-display text-[clamp(1.45rem,2.4vw,2rem)] font-[450] leading-[1.32] tracking-[-0.03em] text-ink">
-            Adsorption is well understood in principle. What remains uncertain is how a
-            specific, sustainably sourced material behaves in a real water matrix — and
-            whether that behaviour survives regeneration, scale-up and scrutiny.
+        <div class="md:col-span-7 md:pl-8">
+          <p class="max-w-[44ch] font-display text-[clamp(1.4rem,2.4vw,1.95rem)] font-[450] leading-[1.35] tracking-[-0.03em] text-ink">
+            Most water-treatment research starts from a molecule. BHEMETRIA starts from the farm:
+            the discarded banana pseudostem, a residue that is abundant in Indonesia and otherwise
+            burned or left to decompose.
           </p>
           <div class="mt-7 grid gap-6 sm:grid-cols-2">
             <p class="text-[0.875rem] leading-relaxed text-ink-soft">
-              The dossier therefore separates three things that are often blended together
-              in sustainability communication: the material we propose, the measurements we
-              have made, and the claims we hope to earn.
+              The study prepares a two-step modified adsorbent — alkali treatment, thermal urea
+              grafting and copper(II) sulphate loading — and evaluates both its lead-removal
+              capacity and its antibacterial activity against Escherichia coli.
             </p>
             <p class="text-[0.875rem] leading-relaxed text-ink-soft">
-              Each has its own page and its own status. Where evidence does not yet exist,
-              the site says so in the same typographic voice as everything else — not in a
-              footnote.
+              The longer-term ambition is a low-cost material that unifies chemical and biological
+              water treatment; the current claim is narrower and more honest: a method worth testing.
             </p>
           </div>
           <div class="mt-8 flex flex-wrap gap-x-8 gap-y-4 border-t border-line pt-5">
-            <ArrowLink label="Product boundaries" href="/product/" />
-            <ArrowLink label="Evidence register" href="/research/" />
+            <ArrowLink label="Product concept visualization" href="#innovation" />
+            <ArrowLink label="The environmental problem" href="#problem" />
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- WORKSTREAMS -->
-  <section class="border-b border-line bg-paper-raised/60">
+  <!-- ============================================================
+       SECTION 03 — THE PROBLEM
+       ============================================================ -->
+  <section id="problem" class="scroll-mt-20 border-b border-line">
     <div class="shell py-16 md:py-24">
       <SectionHead
         index="03"
-        kicker="Workstreams"
-        title="Three linked lines of work, one standard of proof."
-        lead="Material, method and evidence are developed together. A result that cannot be traced to a method is not a result."
+        kicker="The Problem"
+        title="Contaminated water, and the cost of waiting."
+        lead="Industrial and domestic effluents carry heavy metals into urban rivers, while microbial contamination keeps a second risk in play."
       />
 
-      <div class="mt-12 grid border-t border-line md:grid-cols-3 md:divide-x md:divide-line">
+      <div class="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
         {
-          workstreams.map((item, i) => (
-            <article class:list={['group flex flex-col py-8 md:px-7 md:py-9', i === 0 && 'md:pl-0']}>
-              <div class="flex items-start justify-between">
-                <span class="numeral">{item.index}</span>
-                <span class="flex h-9 w-9 items-center justify-center border border-line text-forest-700">
-                  <Icon name={item.icon} size={17} />
-                </span>
-              </div>
-              <h3 class="h3 mt-7 text-ink">{item.title}</h3>
-              <p class="mt-3 flex-1 text-[0.875rem] leading-relaxed text-ink-soft">{item.body}</p>
-              <div class="mt-7">
-                <ArrowLink label={item.link} href={item.href} />
-              </div>
-            </article>
+          PROBLEM_STATS.map((stat) => (
+            <div class="bg-paper-raised px-5 py-6">
+              <p class="label text-muted">{stat.label}</p>
+              <p class="mono mt-3 text-[2rem] leading-none text-ink">
+                {stat.value}
+                <span class="ml-1 text-[1.05rem] text-muted">{stat.unit}</span>
+              </p>
+              <p class="mt-3 text-[0.75rem] leading-relaxed text-ink-soft">{stat.note}</p>
+              <p class="mt-2 font-mono text-[0.5625rem] uppercase tracking-[0.07em] text-muted">{stat.source}</p>
+            </div>
           ))
         }
+      </div>
+
+      <div class="mt-12 grid gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <p class="max-w-[44ch] font-display text-[clamp(1.3rem,2.2vw,1.8rem)] font-[450] leading-[1.35] tracking-[-0.03em] text-ink">
+            Lead warrants particular concern because it has no established safe level of exposure
+            for children and persists in the body and the environment rather than breaking down.
+          </p>
+          <p class="mt-5 max-w-[52ch] text-[0.9375rem] leading-relaxed text-ink-soft">
+            Effective conventional treatment is often costly, which leaves room for economical
+            alternatives such as adsorption. But removing a metal is not the same as removing risk:
+            water cleared of metals can still carry the microbial threat that E. coli represents.
+          </p>
+        </div>
+        <div class="lg:col-span-5">
+          <div class="border border-line bg-paper-raised p-6">
+            <p class="label text-muted">Why a material approach</p>
+            <p class="mt-3 text-[0.875rem] leading-relaxed text-ink-soft">
+              Bio-waste-derived adsorbents are low-cost alternatives to commercial activated
+              carbon, whose price limits large-scale use. Untreated fibres underperform because too
+              few effective binding sites face the solution, which is why surface chemistry matters.
+            </p>
+            <div class="mt-4">
+              <StatusChip status="pending" label="Reported in submitted paper" />
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- EVIDENCE PREVIEW -->
-  <section class="border-b border-line">
+  <!-- ============================================================
+       SECTION 04 — OUR INNOVATION
+       ============================================================ -->
+  <section id="innovation" class="scroll-mt-20 border-b border-line bg-paper-raised/60">
     <div class="shell py-16 md:py-24">
       <SectionHead
         index="04"
-        kicker="Evidence preview"
-        title="The register, before the results."
-        lead="Six plates are planned. All six are currently placeholders, stamped at the pixel level and tracked in the register."
-        linkLabel="Enter the evidence register"
-        linkHref="/research/"
+        kicker="Our Innovation"
+        title="A waste material, made useful."
+        lead="Banana pseudostem cellulose was prepared and modified in two steps, then evaluated for heavy metal and bacterial removal."
+        linkLabel="See it work"
+        linkHref="#process"
       />
 
       <div class="mt-12 grid gap-10 md:grid-cols-12 md:gap-8">
         <div class="md:col-span-7">
-          <Figure figure={previewFigures[0]} priority />
+          <div class="plate plate-frame reg-marks overflow-hidden border border-line">
+            <img
+              src="/assets/innovation/banana-pseudostem-placeholder.webp"
+              alt="Banana pseudostem placeholder — unmodified pseudostem fibres"
+              width={1448}
+              height={1086}
+              loading="lazy"
+              class="block w-full bg-paper-deep"
+              style="aspect-ratio:1448 / 1086;"
+            />
+          </div>
         </div>
         <div class="md:col-span-5 md:pt-16">
-          <Figure figure={previewFigures[1]} />
+          <div class="plate plate-frame reg-marks overflow-hidden border border-line">
+            <img
+              src="/assets/innovation/modified-material-placeholder.webp"
+              alt="Modified banana pseudostem placeholder — urea grafted, CuSO4 loaded"
+              width={1448}
+              height={1086}
+              loading="lazy"
+              class="block w-full bg-paper-deep"
+              style="aspect-ratio:1448 / 1086;"
+            />
+          </div>
         </div>
       </div>
 
       <div class="mt-12">
-        <IntegrityNote title="Reading these plates">
-          A stamped plate is not a figure in the scientific sense. It is a reserved position
-          in the dossier, with its method, question and caption already fixed. Verification
-          replaces the image and changes one status — nothing else.
-        </IntegrityNote>
+        <figure class="group">
+          <div class="plate plate-frame reg-marks overflow-hidden border border-line">
+            <img
+              src="/assets/innovation/product-concept-placeholder.webp"
+              alt="Conceptual BHEMETRIA product render placeholder"
+              width={1536}
+              height={2048}
+              loading="lazy"
+              class="block w-full bg-paper-deep transition-transform duration-500 group-hover:scale-[1.008]"
+              style="aspect-ratio:1536 / 2048;"
+            />
+          </div>
+          <figcaption class="mt-4 flex flex-wrap items-baseline justify-between gap-3">
+            <p class="h3 text-[1.05rem] leading-snug text-ink">BHEMETRIA filter pouch — concept render</p>
+            <span class="chip">Concept</span>
+          </figcaption>
+        </figure>
       </div>
+
+      <p class="mt-8 flex items-start gap-2 font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.06em] text-muted">
+        <Icon name="info" size={12} class="mt-0.5 shrink-0" />
+        The product render is a concept visualisation, not a validated commercial product.
+      </p>
+
+      <ol class="mt-12 grid gap-10 md:grid-cols-2 lg:grid-cols-5">
+        {
+          INNOVATION_STEPS.map((step) => (
+            <li class="border-t border-line pt-5">
+              <span class="numeral text-forest-600">{step.id}</span>
+              <h3 class="h3 mt-4 text-ink">{step.title}</h3>
+              <p class="mt-3 text-[0.8125rem] leading-relaxed text-ink-soft">{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </section>
 
-  <!-- METHOD BAND -->
-  <section class="on-dark bg-forest-900 text-paper">
+  <!-- ============================================================
+       SECTION 05 — HOW IT WORKS
+       ============================================================ -->
+  <section id="process" class="scroll-mt-20 border-b border-line">
     <div class="shell py-16 md:py-24">
-      <div class="grid gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-5">
-          <p class="kicker !text-lime-300">05 / Method</p>
-          <h2 class="h2 mt-5 max-w-[16ch] text-paper">Evidence before narrative.</h2>
-          <p class="mt-5 max-w-[38ch] text-[0.9375rem] leading-relaxed text-sage-300">
-            The sequence is fixed. Design the question, characterise the material, quantify
-            against a calibration, then report the figure with its uncertainty.
-          </p>
-          <div class="mt-8">
-            <ArrowLink label="Read the methodology" href="/methodology/" onDark />
+      <SectionHead
+        index="05"
+        kicker="How It Works"
+        title="From pseudostem to evidence."
+        lead="The submitted study ran a fixed sequence: prepare, modify, characterise, evaluate."
+      />
+
+      <ol class="relative mt-14 flex flex-col gap-10 border-l border-line pl-8 lg:flex-row lg:gap-0 lg:border-0 lg:pl-0">
+        <span
+          aria-hidden="true"
+          class="absolute left-0 right-0 top-4 hidden border-t border-line lg:block"
+        ></span>
+        {
+          PROCESS_STAGES.map((stage) => (
+            <li class="relative flex-1 pb-10 lg:pb-0 lg:px-6">
+              <span class="relative z-10 flex h-8 w-8 items-center justify-center border border-forest-700 bg-paper font-mono text-[0.625rem] text-forest-700">
+                {stage.order}
+              </span>
+              <h3 class="h3 mt-5 text-ink">{stage.title}</h3>
+              <p class="mt-3 max-w-[34ch] text-[0.8125rem] leading-relaxed text-ink-soft">{stage.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 06 — RESEARCH RESULTS
+       ============================================================ -->
+  <section id="research" class="scroll-mt-20 border-b border-line bg-paper-raised/60">
+    <div class="shell py-16 md:py-24">
+      <SectionHead
+        index="06"
+        kicker="Research Results"
+        title="What the experiments reported."
+        lead="Adsorption, characterisation and antibacterial evaluation — each with the submitted data, clearly labelled as pending verification."
+        linkLabel="See the innovation"
+        linkHref="#innovation"
+      />
+
+      <!-- A. Heavy metal adsorption -->
+      <div id="adsorption" class="scroll-mt-24 border-t border-line pt-14 first:pt-0 md:pt-16">
+        <div class="grid gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <p class="kicker">A · Heavy metal adsorption</p>
+            <h3 class="h3 mt-4 text-ink">Removal efficiency over contact time.</h3>
+            <p class="mt-4 max-w-[50ch] text-[0.9375rem] leading-relaxed text-ink-soft">
+              Reported for modified banana pseudostem against lead and iron at 30, 45 and 60 minutes.
+            </p>
+          </div>
+          <div class="lg:col-span-5 lg:text-right">
+            <IntegrityNote title="Reported data" compact>
+              Values are transcribed from the submitted paper and are pending internal review.
+            </IntegrityNote>
           </div>
         </div>
 
-        <div class="lg:col-span-7">
-          <ol class="divide-y divide-paper/15 border-y border-paper/15">
-            {
-              methodPoints.map((point) => (
-                <li class="grid grid-cols-[auto_1fr] gap-5 py-5 sm:grid-cols-[3rem_8rem_1fr] sm:items-baseline">
-                  <span class="mono text-[0.6875rem] text-lime-300">{point.id}</span>
-                  <span class="font-display text-[1.05rem] font-medium tracking-[-0.02em] text-paper">{point.title}</span>
-                  <span class="col-start-2 text-[0.8125rem] leading-relaxed text-sage-300 sm:col-start-3">{point.note}</span>
-                </li>
-              ))
-            }
-          </ol>
+        <div class="mt-10">
+          <ResearchChart client:visible />
+        </div>
 
-          <div class="mt-7 flex items-start gap-2.5">
-            <Icon name="clock" size={14} class="mt-0.5 shrink-0 text-lime-300" />
-            <p class="font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.07em] text-sage-400">
-              Current dossier state — 0 verified plates, 6 pending. This line updates when the
-              register does.
+        <div class="mt-10 overflow-x-auto border border-line">
+          <table class="w-full min-w-[44rem] border-collapse text-left">
+            <caption class="sr-only">Residual metal concentrations and removal efficiency by contact time</caption>
+            <thead>
+              <tr class="bg-paper-deep/60">
+                <th scope="col" class="px-4 py-3 font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-muted">Metal</th>
+                <th scope="col" class="px-4 py-3 font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-muted">Time (min)</th>
+                <th scope="col" class="px-4 py-3 font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-muted">Residual</th>
+                <th scope="col" class="px-4 py-3 font-mono text-[0.5625rem] font-medium uppercase tracking-[0.1em] text-muted">Removal</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                Object.values(ADSORPTION_SERIES).map((series) => (
+                  series.points.map((point) => (
+                    <tr class="border-t border-line align-top">
+                      <th scope="row" class="whitespace-nowrap px-4 py-4 text-left font-display text-[0.95rem] font-medium text-ink">
+                        {series.label}
+                      </th>
+                      <td class="px-4 py-4 mono text-[0.75rem] text-ink-soft">{point.timeMin}</td>
+                      <td class="px-4 py-4 mono text-[0.75rem] text-ink-soft">{point.residual} {point.unit}</td>
+                      <td class="px-4 py-4 mono text-[0.75rem] text-ink-soft">{point.removal}%</td>
+                    </tr>
+                  ))
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-8 grid gap-5 border-t border-line pt-6 md:grid-cols-3">
+          <div>
+            <p class="label text-muted">Initial concentration</p>
+            <p class="mt-2 font-display text-[1.3rem] font-medium text-ink">
+              {ADSORPTION_CONDITIONS.initialConcentration.value}
+              <span class="ml-1 text-[0.875rem] font-medium text-muted">{ADSORPTION_CONDITIONS.initialConcentration.unit}</span>
+            </p>
+          </div>
+          <div>
+            <p class="label text-muted">Adsorbent mass</p>
+            <p class="mt-2 font-display text-[1.3rem] font-medium text-ink">
+              {ADSORPTION_CONDITIONS.adsorbentMass.value}
+              <span class="ml-1 text-[0.875rem] font-medium text-muted">{ADSORPTION_CONDITIONS.adsorbentMass.unit}</span>
+            </p>
+          </div>
+          <div>
+            <p class="label text-muted">Reported regression R²</p>
+            <p class="mt-2 font-display text-[1.3rem] font-medium text-ink">
+              {ADSORPTION_SERIES.Pb.regressionR2}
+              <span class="ml-1 text-[0.875rem] font-medium text-muted">Pb²⁺</span>
+            </p>
+            <p class="mt-2 font-display text-[1.3rem] font-medium text-ink">
+              {ADSORPTION_SERIES.Fe.regressionR2}
+              <span class="ml-1 text-[0.875rem] font-medium text-muted">Fe³⁺</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-8 grid gap-10 border-t border-line pt-6 md:grid-cols-2">
+          <div>
+            <p class="kicker">Reported interpretation</p>
+            <p class="mt-4 max-w-[52ch] text-[0.9375rem] leading-relaxed text-ink-soft">
+              The submitted study reports that residual concentrations decreased with increasing
+              contact time, and that the modified banana pseudostem adsorbent exhibited removal
+              efficiency above 90 percent for both lead and iron. The mechanism and the antibacterial
+              potential remain to be validated.
+            </p>
+          </div>
+          <div>
+            <p class="kicker">Integrity</p>
+            <p class="mt-4 max-w-[52ch] text-[0.9375rem] leading-relaxed text-ink-soft">
+              Reported values are transcribed from the submitted paper and are pending internal
+              review. The study reports a discrepancy between the lead residual recorded in prose
+              and in the submitted table; it is flagged for clarification.
             </p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- NON-CLAIMS -->
-  <section class="border-b border-line">
-    <div class="shell py-16 md:py-24">
-      <div class="grid gap-10 md:grid-cols-12">
-        <div class="md:col-span-5">
-          <p class="kicker">06 / Integrity</p>
-          <h2 class="h2 mt-5 max-w-[15ch]">What this dossier does not claim.</h2>
-          <p class="mt-5 max-w-[36ch] text-[0.9375rem] leading-relaxed text-ink-soft">
-            The absence of a claim is deliberate. These are the statements a water
-            technology is most likely to overreach on — so they are written down as
-            boundaries.
-          </p>
-          <div class="mt-7">
-            <ArrowLink label="Integrity rules" href="/methodology/#integrity" />
+      <!-- B. Material characterization -->
+      <div id="characterization" class="scroll-mt-24 border-t border-line pt-14 md:pt-16">
+        <div class="grid gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <p class="kicker">B · Material characterization</p>
+            <h3 class="h3 mt-4 text-ink">What the instruments saw.</h3>
+            <p class="mt-4 max-w-[50ch] text-[0.9375rem] leading-relaxed text-ink-soft">
+              FT-IR functional groups, SEM morphology and SEM–EDS elemental composition of the modified material.
+            </p>
+          </div>
+          <div class="lg:col-span-5 lg:text-right">
+            <StatusChip status="pending" label="All plates pending verification" />
           </div>
         </div>
 
-        <div class="md:col-span-7">
-          <ul class="divide-y divide-line border-y border-line">
+        <div class="mt-10">
+          <FigureGallery client:visible figures={characterizationFigures} />
+        </div>
+
+        <div class="mt-8">
+          <IntegrityNote title="Characterisation integrity" compact>
+            Band assignments and SEM interpretations remain conditional until each figure is verified
+            against the raw export, method metadata and reviewer sign-off.
+          </IntegrityNote>
+        </div>
+      </div>
+
+      <!-- C. Antibacterial evaluation -->
+      <div id="antibacterial" class="scroll-mt-24 border-t border-line pt-14 md:pt-16">
+        <div class="grid gap-10 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <p class="kicker">C · Antibacterial evaluation</p>
+            <h3 class="h3 mt-4 text-ink">Inhibition zones against E. coli (ATCC 25922).</h3>
+            <p class="mt-4 max-w-[50ch] text-[0.9375rem] leading-relaxed text-ink-soft">
+              Well-diffusion assay with unmodified BPs, copper-loaded BPs, modified BPs and iodine
+              as comparator, measured after {ANTIBACTERIAL_RESULTS.incubationH} hours incubation.
+            </p>
+          </div>
+          <div class="lg:col-span-5 lg:text-right">
+            <StatusChip status={ANTIBACTERIAL_RESULTS.status} label="Reported · pending review" />
+          </div>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-2">
+          {
+            ANTIBACTERIAL_RESULTS.values.map((value) => (
+              <div class="border border-line bg-paper px-6 py-6">
+                <p class="label text-muted">{value.sample}</p>
+                <p class="mono mt-3 text-[2.5rem] leading-none text-ink">
+                  {value.diz}
+                  <span class="ml-1 text-[1.05rem] text-muted">{value.unit}</span>
+                </p>
+              </div>
+            ))
+          }
+        </div>
+
+        <div class="mt-10">
+          <div class="plate plate-frame reg-marks overflow-hidden border border-line">
+            <img
+              src="/assets/research/antibacterial/antibacterial-placeholder.webp"
+              alt="Antibacterial well-diffusion test placeholder"
+              width={1536}
+              height={832}
+              loading="lazy"
+              class="block w-full bg-paper-deep"
+              style="aspect-ratio:1536 / 832;"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 07 — THE TEAM
+       ============================================================ -->
+  <section id="team" class="scroll-mt-20 border-b border-line">
+    <div class="shell py-16 md:py-24">
+      <SectionHead
+        index="07"
+        kicker="The Team"
+        title="The people behind the material."
+        lead="The submitted study was compiled by a student research team at MTs Kafila International Islamic School Jakarta."
+      />
+
+      <div class="mt-12 grid gap-10 md:grid-cols-12">
+        <div class="md:col-span-4">
+          <div class="plate plate-frame reg-marks overflow-hidden border border-line">
+            <img
+              src="/assets/team/team-photo-placeholder.webp"
+              alt="Research team placeholder photograph"
+              width={1536}
+              height={832}
+              loading="lazy"
+              class="block w-full bg-paper-deep"
+              style="aspect-ratio:1536 / 832;"
+            />
+          </div>
+          <p class="mt-4 font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.07em] text-muted">
+            Team photograph — placeholder
+          </p>
+        </div>
+
+        <div class="md:col-span-8">
+          <ul class="grid gap-px border border-line bg-line sm:grid-cols-2">
             {
-              nonClaims.map((claim, i) => (
-                <li class="flex items-start gap-4 py-4">
-                  <span class="mono mt-0.5 text-[0.625rem] text-pending">{String(i + 1).padStart(2, '0')}</span>
-                  <span class="flex h-5 w-5 shrink-0 items-center justify-center border border-pending/40 bg-pending-bg text-pending">
-                    <Icon name="close" size={11} />
-                  </span>
-                  <span class="text-[0.875rem] leading-relaxed text-ink">{claim}</span>
+              TEAM_MEMBERS.map((member) => (
+                <li class="bg-paper-raised p-6">
+                  <div class="flex items-start justify-between gap-3">
+                    <h3 class="h3 text-[1.05rem] leading-snug text-ink">{member.name}</h3>
+                    <StatusChip status="pending" label={member.status} />
+                  </div>
+                  <p class="mt-3 font-display text-[0.95rem] font-medium tracking-[-0.02em] text-forest-700">
+                    {member.role}
+                  </p>
+                  <p class="mt-2 text-[0.8125rem] leading-relaxed text-ink-soft">{member.affiliation}</p>
                 </li>
               ))
             }
           </ul>
-          <p class="mt-5 font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.07em] text-muted">
-            A claim becomes permitted only when the register holds evidence for it, at the
-            scale and conditions it describes.
+          <p class="mt-6 font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.07em] text-muted">
+            Individual portraits and confirmed affiliations are pending release.
           </p>
         </div>
       </div>

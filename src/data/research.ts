@@ -7,13 +7,13 @@
  * IMPORTANT
  * ---------
  * Every figure is either a generated PNG placeholder (AAS) or an instrument
- * export supplied by the research team (FT-IR, SEM, SEM-EDS). Captions and
- * notes below are transcribed from the submitted paper; band assignments,
- * quantification and interpretation require reviewer confirmation before any
- * figure may move to `status: 'verified'`.
+ * export supplied by the research team (FT-IR, SEM, SEM-EDS). Captions and notes
+ * below are transcribed from the submitted paper; band assignments, quantification
+ * and interpretation require reviewer confirmation before any figure may move to
+ * `status: 'verified'`.
  *
- * Never invent values in this file. A pending figure stays pending until the
- * raw file, method metadata and reviewer sign-off exist.
+ * Never invent values in this file. A pending figure stays pending until the raw
+ * file, method metadata and reviewer sign-off exist.
  */
 
 export type FigureStatus = 'pending' | 'verified';
@@ -44,7 +44,7 @@ export const FIGURES: ResearchFigure[] = [
     id: 'FIG. 01',
     slug: 'aas-calibration',
     src: '/figures/fig-01-aas-calibration.png',
-    alt: 'Atomic absorption spectrometry quantification of the modified banana pseudostem adsorbent, with residual lead and iron concentrations measured against a calibration series and adsorption efficiencies above 90 percent reported.',
+    alt: 'Atomic absorption spectrometry quantification placeholder for the modified banana pseudostem adsorbent.',
     title: 'AAS — Calibration series',
     method: 'AAS',
     methodLong: 'Atomic absorption spectrometry',
@@ -61,7 +61,7 @@ export const FIGURES: ResearchFigure[] = [
     id: 'FIG. 02',
     slug: 'aas-samples',
     src: '/figures/fig-02-aas-samples.png',
-    alt: 'AAS sample analysis of banana pseudostem adsorbents, showing heavy-metal adsorption efficiencies of the modified material above 90 percent against lower uptake in unmodified comparators.',
+    alt: 'AAS sample quantification placeholder for the banana pseudostem adsorbents.',
     title: 'AAS — Sample quantification',
     method: 'AAS',
     methodLong: 'Atomic absorption spectrometry',
@@ -78,13 +78,13 @@ export const FIGURES: ResearchFigure[] = [
     id: 'FIG. 03',
     slug: 'ftir-spectrum',
     src: '/figures/fig-03-ftir-spectrum.png',
-    alt: 'FT-IR spectra of pure banana pseudostem, urea-modified banana pseudostem and urea/copper-modified banana pseudostem with functional group bands annotated.',
+    alt: 'FT-IR spectra placeholder for pure banana pseudostem, urea-modified and urea/copper-modified banana pseudostem.',
     title: 'FT-IR — Functional group survey',
     method: 'FT-IR',
     methodLong: 'Fourier-transform infrared spectroscopy',
     question: 'Which functional groups are present at the material surface?',
     caption:
-      'FT-IR spectra of Pure BPs (BPsP), Banana Pseudostem/Urea (BPsU) and Banana pseudostem/Urea/Cu (BPsUC) show O–H and N–H at 3200–3500 cm⁻¹, C–H at 2850–2950 cm⁻¹, N–H and C=O at 1600–1700 cm⁻¹, C–N/C–H/O–H at 1200–1450 cm⁻¹ and C–O–C and C–O at 1000–1150 cm⁻¹. FTIR could not clearly resolve Cu incorporation; SEM characterization clarified the surface.',
+      'FT-IR spectra of Pure BPs (BPsP), Banana Pseudostem/Urea (BPsU) and Banana Pseudostem/Urea/Cu (BPsUC) show O–H and N–H at 3200–3500 cm⁻¹, C–H at 2850–2950 cm⁻¹, N–H and C=O at 1600–1700 cm⁻¹, C–N/C–H/O–H at 1200–1450 cm⁻¹ and C–O–C and C–O at 1000–1150 cm⁻¹. FTIR could not clearly resolve Cu incorporation; SEM characterization clarified the surface.',
     note: 'Band assignments require checking against primary literature and the blank spectrum; Cu incorporation remained unresolved in FT-IR and was clarified through SEM.',
     status: 'pending',
     verifiedOn: null,
@@ -95,7 +95,7 @@ export const FIGURES: ResearchFigure[] = [
     id: 'FIG. 04',
     slug: 'sem-surface',
     src: '/figures/fig-04-sem-surface.png',
-    alt: 'SEM surface micrograph of unmodified banana pseudostem fibres forming an interconnected mat with open voids, recorded at the documented magnification.',
+    alt: 'SEM surface micrograph placeholder of unmodified banana pseudostem fibres.',
     title: 'SEM — Surface morphology',
     method: 'SEM',
     methodLong: 'Scanning electron microscopy',
@@ -112,7 +112,7 @@ export const FIGURES: ResearchFigure[] = [
     id: 'FIG. 05',
     slug: 'sem-cross-section',
     src: '/figures/fig-05-sem-cross-section.png',
-    alt: 'SEM micrograph of the modified banana pseudostem after urea grafting and copper sulphate loading, showing a coated fibrous framework.',
+    alt: 'SEM micrograph placeholder of the modified banana pseudostem after urea grafting and copper sulphate loading.',
     title: 'SEM — Cross-section',
     method: 'SEM',
     methodLong: 'Scanning electron microscopy',
@@ -129,7 +129,7 @@ export const FIGURES: ResearchFigure[] = [
     id: 'FIG. 06',
     slug: 'sem-eds-map',
     src: '/figures/fig-06-sem-eds-map.png',
-    alt: 'SEM-EDS elemental composition and mapping of the modified banana pseudostem adsorbent, showing carbon, oxygen, nitrogen and copper.',
+    alt: 'SEM–EDS elemental composition and mapping placeholder for the modified banana pseudostem adsorbent.',
     title: 'SEM–EDS — Elemental map set',
     method: 'SEM–EDS',
     methodLong: 'Energy-dispersive X-ray spectroscopy',
@@ -160,10 +160,82 @@ export const METHOD_FILTERS = ['All', 'AAS', 'FT-IR', 'SEM', 'SEM–EDS'] as con
 export type MethodFilter = (typeof METHOD_FILTERS)[number];
 
 /* --------------------------------------------------------------------------
+   Adsorption results — transcribed from the submitted BHEMETRIA paper
+   (Chapter 4.4, Tables 1–2, Figures 9–10). Status stays `pending`: the values are
+   transcribed from the submitted document and are pending internal review before
+   any figure moves to `verified`.
+   -------------------------------------------------------------------------- */
+
+export interface AdsorptionPoint {
+  /** Contact time, minutes. */
+  timeMin: number;
+  /** Residual concentration reported by the study. */
+  residual: number;
+  /** Residual concentration unit. */
+  unit: string;
+  /** Removal efficiency (%) reported by the study. */
+  removal: number;
+}
+
+export interface AdsorptionSeries {
+  id: 'Pb' | 'Fe';
+  label: string;
+  caption: string;
+  points: AdsorptionPoint[];
+  regressionR2: number;
+  status: FigureStatus;
+  discrepancy?: {
+    field: string;
+    submitted: string;
+    transcribed: string;
+  };
+}
+
+/** Reported adsorption series, keyed by target metal. */
+export const ADSORPTION_SERIES: { Pb: AdsorptionSeries; Fe: AdsorptionSeries } = {
+  Pb: {
+    id: 'Pb',
+    label: 'Lead (Pb²⁺)',
+    caption: 'Residual lead concentration and removal efficiency over contact time, reported by the study.',
+    points: [
+      { timeMin: 30, residual: 0.7779, unit: 'ppm', removal: 84.44 },
+      { timeMin: 45, residual: 0.5923, unit: 'ppm', removal: 88.15 },
+      { timeMin: 60, residual: 0.4556, unit: 'ppm', removal: 90.89 },
+    ],
+    regressionR2: 0.9924,
+    status: 'pending',
+    discrepancy: {
+      field: 'Residual Pb at 60 min',
+      submitted: '0.4590 ppm (paper prose)',
+      transcribed: '0.4556 ppm (submitted Table 1)',
+    },
+  },
+  Fe: {
+    id: 'Fe',
+    label: 'Iron (Fe³⁺)',
+    caption: 'Residual iron concentration and removal efficiency over contact time, reported by the study.',
+    points: [
+      { timeMin: 30, residual: 0.6525, unit: 'ppm', removal: 86.95 },
+      { timeMin: 45, residual: 0.3928, unit: 'ppm', removal: 92.14 },
+      { timeMin: 60, residual: 0.1805, unit: 'ppm', removal: 96.39 },
+    ],
+    regressionR2: 0.9966,
+    status: 'pending',
+  },
+};
+
+export const ADSORPTION_CONDITIONS = {
+  initialConcentration: { value: 5, unit: 'ppm', label: 'Initial concentration' },
+  adsorbentMass: { value: 0.1, unit: 'g', label: 'Adsorbent mass' },
+  contactTimesMin: [30, 45, 60],
+  method: 'Atomic absorption spectrometry (AAS; novAA 350 Flame)',
+} as const;
+
+/* --------------------------------------------------------------------------
    Charts
-   Chart.js renders these. `points` is intentionally empty: the chart draws a
-   truthful empty frame with a "no verified dataset" watermark until measured
-   values are supplied. Add {x, y} values only from a verified dataset.
+   Chart.js renders these. `series` holds the plotted points; the frame only
+   renders real data. Charts without verified points render the honest empty
+   frame with a "no verified dataset" watermark.
    -------------------------------------------------------------------------- */
 
 export interface ChartPoint {
@@ -171,56 +243,157 @@ export interface ChartPoint {
   y: number;
 }
 
+export interface ChartSeries {
+  id: string;
+  label: string;
+  data: ChartPoint[];
+  status: FigureStatus;
+}
+
 export interface ChartSpec {
   id: string;
   method: string;
   title: string;
+  /** What the chart measures, used for axis hints and notes. */
+  kind: 'calibration' | 'efficiency' | 'residual';
   xLabel: string;
   yLabel: string;
-  xReverse: boolean;
+  xReverse?: boolean;
+  min?: number;
+  max?: number;
   note: string;
-  points: ChartPoint[];
+  series: ChartSeries[];
   status: FigureStatus;
 }
 
+/** Empty-frame charts for the technique register (calibration, spectra, EDS). */
 export const CHARTS: ChartSpec[] = [
   {
-    id: 'aas',
+    id: 'aas-response',
     method: 'AAS',
     title: 'AAS — concentration response',
+    kind: 'calibration',
     xLabel: 'Concentration (mg L⁻¹)',
     yLabel: 'Absorbance (a.u.)',
     xReverse: false,
     note: 'Calibration points are added only after the run is accepted by the method reviewer.',
-    points: [],
+    series: [],
     status: 'pending',
   },
   {
-    id: 'ftir',
+    id: 'ftir-spectrum',
     method: 'FT-IR',
     title: 'FT-IR — transmittance survey',
+    kind: 'calibration',
     xLabel: 'Wavenumber (cm⁻¹)',
     yLabel: 'Transmittance (%)',
     xReverse: true,
     note: 'The spectrum is plotted from the processed instrument file, with baseline correction documented.',
-    points: [],
+    series: [],
     status: 'pending',
   },
   {
-    id: 'eds',
+    id: 'eds-elements',
     method: 'SEM–EDS',
-    title: 'SEM–EDS — spectral overlay',
+    title: 'SEM–EDS — elemental composition',
+    kind: 'calibration',
     xLabel: 'Energy (keV)',
     yLabel: 'Counts',
     xReverse: false,
     note: 'Spectra are plotted per acquisition point; quantification method is reported with the figure.',
-    points: [],
+    series: [],
+    status: 'pending',
+  },
+];
+
+/** Result-driven charts: removal efficiency and residual concentration. */
+export const ADSORPTION_CHARTS: ChartSpec[] = [
+  {
+    id: 'pb-efficiency',
+    method: 'AAS',
+    title: 'Lead removal efficiency',
+    kind: 'efficiency',
+    xLabel: 'Contact time (min)',
+    yLabel: 'Removal efficiency (%)',
+    min: 0,
+    max: 100,
+    note: 'Reported by the study from submitted AAS results (Table 1). Verification pending.',
+    series: [
+      {
+        id: 'Pb',
+        label: 'Pb²⁺',
+        data: [
+          { x: 30, y: 84.44 },
+          { x: 45, y: 88.15 },
+          { x: 60, y: 90.89 },
+        ],
+        status: 'pending',
+      },
+    ],
+    status: 'pending',
+  },
+  {
+    id: 'fe-efficiency',
+    method: 'AAS',
+    title: 'Iron removal efficiency',
+    kind: 'efficiency',
+    xLabel: 'Contact time (min)',
+    yLabel: 'Removal efficiency (%)',
+    min: 0,
+    max: 100,
+    note: 'Reported by the study from submitted AAS results (Table 2). Verification pending.',
+    series: [
+      {
+        id: 'Fe',
+        label: 'Fe³⁺',
+        data: [
+          { x: 30, y: 86.95 },
+          { x: 45, y: 92.14 },
+          { x: 60, y: 96.39 },
+        ],
+        status: 'pending',
+      },
+    ],
+    status: 'pending',
+  },
+  {
+    id: 'residual-concentration',
+    method: 'AAS',
+    title: 'Residual metal concentration',
+    kind: 'residual',
+    xLabel: 'Contact time (min)',
+    yLabel: 'Residual concentration (ppm)',
+    min: 0,
+    max: 1,
+    note: 'Residual concentrations reported by the study; the paper prose and submitted tables disagree at one point and the discrepancy is flagged.',
+    series: [
+      {
+        id: 'Pb',
+        label: 'Pb²⁺ residual',
+        data: [
+          { x: 30, y: 0.7779 },
+          { x: 45, y: 0.5923 },
+          { x: 60, y: 0.4556 },
+        ],
+        status: 'pending',
+      },
+      {
+        id: 'Fe',
+        label: 'Fe³⁺ residual',
+        data: [
+          { x: 30, y: 0.6525 },
+          { x: 45, y: 0.3928 },
+          { x: 60, y: 0.1805 },
+        ],
+        status: 'pending',
+      },
+    ],
     status: 'pending',
   },
 ];
 
 /* --------------------------------------------------------------------------
-   Methods — used on the Methodology page and cross-referenced in Research.
+   Methods — used on the landing page and cross-referenced in the register.
    Descriptions are generic definitions of the technique, not claims about
    results obtained by this project.
    -------------------------------------------------------------------------- */
@@ -288,7 +461,7 @@ export const METHODS: MethodRecord[] = [
   },
 ];
 
-/** Evidence layers used on the home and research pages. */
+/** Evidence layers used on the landing page. */
 export const EVIDENCE_LAYERS = [
   {
     id: '01',
@@ -315,3 +488,17 @@ export const EVIDENCE_LAYERS = [
     figures: [],
   },
 ] as const;
+
+/** Antibacterial evaluation reported by the study. */
+export const ANTIBACTERIAL_RESULTS = {
+  method: 'Well-diffusion assay against Escherichia coli (ATCC 25922)',
+  incubationH: 24,
+  values: [
+    { sample: 'Modified BPs', short: 'BPs (modified)', diz: 22.7, unit: 'mm' },
+    { sample: 'Copper-Loaded BPs', short: 'BPs + Cu', diz: 21.7, unit: 'mm' },
+    { sample: 'Iodine (comparator)', short: 'Iodine', diz: 13.4, unit: 'mm' },
+    { sample: 'Unmodified BPs', short: 'BPs (raw)', diz: 0, unit: 'mm' },
+  ],
+  status: 'pending' as FigureStatus,
+  note: 'Inhibition zones (mm) measured after 24 h incubation; unmodified BPs showed no inhibition.',
+} as const;

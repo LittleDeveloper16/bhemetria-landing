@@ -343,3 +343,206 @@ export const DOWNLOADS: DownloadItem[] = [
     status: 'pending',
   },
 ];
+
+/* --------------------------------------------------------------------------
+   Landing page content — section data transcribed from the submitted paper.
+   -------------------------------------------------------------------------- */
+
+export interface ProblemStat {
+  id: string;
+  label: string;
+  value: string;
+  unit: string;
+  source: string;
+  note: string;
+}
+
+/** Environmental-problem figures reported in the submitted paper (Ch. 2). */
+export const PROBLEM_STATS: ProblemStat[] = [
+  {
+    id: 'who',
+    label: 'WHO provisional guideline for lead',
+    value: '0.01',
+    unit: 'mg/L',
+    source: 'World Health Organization, Drinking-water Quality (2022)',
+    note: 'No established safe level exists for lead in children.',
+  },
+  {
+    id: 'indonesia',
+    label: 'Indonesian drinking-water maximum for lead',
+    value: '0.01',
+    unit: 'mg/L',
+    source: 'Kementerian Kesehatan, Peraturan Menteri Kesehatan (2023)',
+    note: 'Iron maximum is 0.2 mg/L in the same regulation.',
+  },
+  {
+    id: 'east-java',
+    label: 'Mean river Pb and Fe concentrations, East Java (2023)',
+    value: '0.155 / 0.857',
+    unit: 'mg/L',
+    source: 'Fadlillah et al., Heliyon (2023)',
+    note: 'Both exceeded the applicable quality thresholds.',
+  },
+  {
+    id: 'batanghari',
+    label: 'Mean river Fe concentration, Batanghari (2025)',
+    value: '1.030',
+    unit: 'mg/L',
+    source: 'Puari et al., Journal of Ecological Engineering (2025)',
+    note: 'Above the established safety threshold; Pb not detected in the water phase.',
+  },
+  {
+    id: 'dug-wells',
+    label: 'Dug wells failing the iron standard (2025 survey)',
+    value: '29.41',
+    unit: '%',
+    source: 'Setyowati et al., International Journal of Environmental Impacts (2025)',
+    note: 'Of 34 surveyed wells, nearly a third failed the iron quality standard.',
+  },
+];
+
+export interface InnovationStep {
+  id: string;
+  title: string;
+  body: string;
+}
+
+/** Two-step modification pathway, submitted paper (Ch. 3.4–3.6). */
+export const INNOVATION_STEPS: InnovationStep[] = [
+  {
+    id: '01',
+    title: 'Banana pseudostem preparation',
+    body: 'Fresh pseudostems were chopped, washed, blended into a slurry, filtered and dried at 100 °C before processing.',
+  },
+  {
+    id: '02',
+    title: 'Alkali treatment (processing)',
+    body: 'The dried fibers were immersed in 10% sodium hydroxide (50 g in 500 mL) for 24 hours, then neutralised, washed and dried.',
+  },
+  {
+    id: '03',
+    title: 'Urea modification',
+    body: 'Alkali-treated fibers were immersed in a 1 M urea solution (30 g urea in 500 mL) for 24 hours, then heated at 120 °C to yield cellulose carbamate.',
+  },
+  {
+    id: '04',
+    title: 'Copper(II) loading',
+    body: 'The urea-modified fibers were loaded with copper(II) sulphate (CuSO₄·5H₂O) for 24 hours and air-dried.',
+  },
+  {
+    id: '05',
+    title: 'Characterization',
+    body: 'FT-IR, SEM and SEM–EDS characterised the modified material; AAS quantified Pb²⁺ and Fe³⁺ removal.',
+  },
+  {
+    id: '06',
+    title: 'Adsorption and antibacterial evaluation',
+    body: 'Batch adsorption kinetics were run at 30/45/60 minutes; antibacterial activity was measured by well diffusion against E. coli (ATCC 25922).',
+  },
+];
+
+export interface ProcessStage extends InnovationStep {
+  order: string;
+  duration?: string;
+}
+
+/** Horizontal-on-desktop / vertical-on-mobile process timeline (Ch. 3.4–3.8). */
+export const PROCESS_STAGES: ProcessStage[] = [
+  {
+    order: '01',
+    title: 'Banana pseudostem preparation',
+    body: 'Chopped, washed, blended, filtered and dried at 100 °C.',
+    id: 'prep',
+  },
+  {
+    order: '02',
+    title: 'Alkali treatment',
+    body: 'Immersed in 10% NaOH for 24 h, neutralised, washed and dried.',
+    id: 'alkali',
+  },
+  {
+    order: '03',
+    title: 'Urea modification',
+    body: '1 M urea immersion for 24 h, then heated at 120 °C to cellulose carbamate.',
+    id: 'urea',
+  },
+  {
+    order: '04',
+    title: 'Copper(II) loading',
+    body: 'CuSO₄·5H₂O solution immersion for 24 h, then air-dried.',
+    id: 'copper',
+  },
+  {
+    order: '05',
+    title: 'Material characterization',
+    body: 'FT-IR, SEM and SEM–EDS characterised the modified material.',
+    id: 'characterization',
+  },
+  {
+    order: '06',
+    title: 'Adsorption and antibacterial evaluation',
+    body: 'AAS batch adsorption at 30/45/60 min; well-diffusion assay against E. coli (ATCC 25922).',
+    id: 'evaluation',
+  },
+];
+
+export interface TeamMember {
+  name: string;
+  role: string;
+  affiliation: string;
+  status: string;
+}
+
+/** Research team compiled in the submitted paper (Ch. front matter). */
+export const TEAM_MEMBERS: TeamMember[] = [
+  {
+    name: 'Hafizh Nur Muttaqy',
+    role: 'Principal investigator',
+    affiliation: 'MTs Kafila International Islamic School Jakarta',
+    status: 'Profile pending',
+  },
+  {
+    name: 'Fayyadzh Ziqri Nur Rohim',
+    role: 'Materials & synthesis',
+    affiliation: 'MTs Kafila International Islamic School Jakarta',
+    status: 'Profile pending',
+  },
+  {
+    name: 'Muhammad Ilham',
+    role: 'Instrumentation & analysis',
+    affiliation: 'MTs Kafila International Islamic School Jakarta',
+    status: 'Profile pending',
+  },
+  {
+    name: 'Muhammad Nabil Al Hamdi',
+    role: 'Instrumentation & analysis',
+    affiliation: 'MTs Kafila International Islamic School Jakarta',
+    status: 'Profile pending',
+  },
+  {
+    name: 'Muhammad Zafran Alwy',
+    role: 'Microbiology & assay',
+    affiliation: 'MTs Kafila International Islamic School Jakarta',
+    status: 'Profile pending',
+  },
+  {
+    name: 'Shaqueelah Ayyaaah Arrasy',
+    role: 'Sustainability & outreach',
+    affiliation: 'MTs Kafila International Islamic School Jakarta',
+    status: 'Profile pending',
+  },
+];
+
+export interface ConceptTarget {
+  parameter: string;
+  intent: string;
+  status: string;
+}
+
+/** Concept-stage design intents — deliberately absent performance data. */
+export const CONCEPT_TARGETS: ConceptTarget[] = [
+  { parameter: 'Adsorption capacity', intent: 'Capacity per gram under a defined aqueous condition.', status: 'Not measured' },
+  { parameter: 'Selectivity', intent: 'Competition between target species in a defined matrix.', status: 'Not measured' },
+  { parameter: 'Regeneration', intent: 'Retained performance across repeated cycles.', status: 'Not measured' },
+  { parameter: 'Biological safety', intent: 'Safety for the intended contact scenario.', status: 'Not assessed' },
+];

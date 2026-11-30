@@ -32,7 +32,11 @@ const normalized = path.endsWith('/') ? path : `${path}/`;
 const pageMeta = PAGE_META[normalized];
 const resolvedTitle = title ?? pageMeta?.title;
 const resolvedDescription = description ?? pageMeta?.description ?? SITE.description;
-const fullTitle = resolvedTitle ? `${resolvedTitle} — ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
+  const fullTitle = resolvedTitle
+    ? resolvedTitle === SITE.name
+      ? SITE.name
+      : `${resolvedTitle} — ${SITE.name}`
+    : `${SITE.name} — ${SITE.tagline}`;
 const canonical = new URL(path, SITE.url).href;
 const ogImage = new URL(image, SITE.url).href;
 

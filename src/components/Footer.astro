@@ -5,31 +5,14 @@ import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 
 const year = new Date().getFullYear();
-const groups = [
-  {
-    title: 'Dossier',
-    links: [
-      { label: 'Research & evidence', href: '/research/' },
-      { label: 'Methodology', href: '/methodology/' },
-      { label: 'Resources', href: '/resources/' },
-    ],
-  },
-  {
-    title: 'Project',
-    links: [
-      { label: 'Product concept', href: '/product/' },
-      { label: 'Technology', href: '/technology/' },
-      { label: 'Sustainability', href: '/sustainability/' },
-    ],
-  },
-  {
-    title: 'Team',
-    links: [
-      { label: 'About', href: '/about/' },
-      { label: 'Contact', href: '/about/#contact' },
-      { label: 'Index', href: '/#index' },
-    ],
-  },
+
+const sections = [
+  { label: 'Home', href: '#home' },
+  { label: 'About', href: '#about' },
+  { label: 'Innovation', href: '#innovation' },
+  { label: 'Process', href: '#process' },
+  { label: 'Research', href: '#research' },
+  { label: 'Team', href: '#team' },
 ];
 ---
 
@@ -39,7 +22,9 @@ const groups = [
       <div class="lg:col-span-5">
         <Logo size="lg" onDark />
         <p class="mt-6 max-w-[30ch] text-[0.9375rem] leading-relaxed text-sage-300">
-          {SITE.tagline}. A scientific dossier prepared for the {SITE.programme} judging panel.
+          {SITE.tagline}. A scientific landing page on a modified banana pseudostem for
+          heavy metal adsorption and antibacterial water treatment, prepared for the
+          {SITE.programme} judging panel.
         </p>
 
         <div class="mt-7 inline-flex items-center gap-2.5 border border-pending/50 bg-pending/10 px-3 py-2">
@@ -51,27 +36,58 @@ const groups = [
       </div>
 
       <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
-        {
-          groups.map((group) => (
-            <div>
-              <h2 class="font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-sage-500">
-                {group.title}
-              </h2>
-              <ul class="mt-4 space-y-2.5">
-                {group.links.map((link) => (
-                  <li>
-                    <a
-                      href={link.href}
-                      class="text-[0.8125rem] text-sage-200 transition-colors hover:text-lime-300"
-                    >
-                      {link.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
+        <div>
+          <h2 class="font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-sage-500">Sections</h2>
+          <ul class="mt-4 space-y-2.5">
+            {sections.map((section) => (
+              <li>
+                <a href={section.href} class="text-[0.8125rem] text-sage-200 transition-colors hover:text-lime-300">
+                  {section.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-sage-500">Dossier</h2>
+          <ul class="mt-4 space-y-2.5">
+            <li>
+              <a href="#research" class="text-[0.8125rem] text-sage-200 transition-colors hover:text-lime-300">
+                Research &amp; evidence
+              </a>
+            </li>
+            <li>
+              <a href="#process" class="text-[0.8125rem] text-sage-200 transition-colors hover:text-lime-300">
+                Methodology
+              </a>
+            </li>
+            <li>
+              <a href="#team" class="text-[0.8125rem] text-sage-200 transition-colors hover:text-lime-300">
+                Team
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="font-mono text-[0.5625rem] uppercase tracking-[0.16em] text-sage-500">Project</h2>
+          <ul class="mt-4 space-y-2.5">
+            <li>
+              <a href="#innovation" class="text-[0.8125rem] text-sage-200 transition-colors hover:text-lime-300">
+                Innovation
+              </a>
+            </li>
+            <li>
+              <a href="#problem" class="text-[0.8125rem] text-sage-200 transition-colors hover:text-lime-300">
+                The problem
+              </a>
+            </li>
+            <li>
+              <a href="#about" class="text-[0.8125rem] text-sage-200 transition-colors hover:text-lime-300">
+                About
+              </a>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
 
@@ -82,7 +98,7 @@ const groups = [
           Evidence rule 01 — a figure is either verified or labelled pending. There is no third state.
         </p>
         <a
-          href="/methodology/#integrity"
+          href="#research"
           class="group inline-flex shrink-0 items-center gap-2 font-mono text-[0.625rem] uppercase tracking-[0.08em] text-lime-300 hover:text-lime-200"
         >
           Read the integrity rules

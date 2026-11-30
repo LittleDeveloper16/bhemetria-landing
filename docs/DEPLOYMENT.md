@@ -49,8 +49,8 @@ Astro emits a standard static folder. Recommended targets:
 | Cloudflare Pages | build command `npm run build`, output `dist` |
 | Plain nginx / Apache | serve the contents of `dist/` at the root of the vhost |
 
-All rewrites/redirects can be minimal because every page is a real file
-(`/about/` → `dist/about/index.html`).
+All rewrites/redirects can be minimal because the site is a single-page application
+serving one real file (`/` → `dist/index.html`).
 
 ## 4. DNS
 
@@ -75,7 +75,8 @@ during judging and update `site` + re-deploy before the final submission build.
 
 After the final build is deployed:
 
-1. `https://research.<…>/sitemap-index.xml` returns 200 and lists 8 dossier pages + 404 is excluded.
+1. `https://research.<…>/sitemap-index.xml` returns 200 and lists the single dossier route
+   (`/`) only.
 2. Canonical URLs on every page resolve to the final domain.
 3. OG image (`/og.png`, 1200×630) renders when shared.
 4. All figure PNGs return 200 (`/figures/*.png`).
