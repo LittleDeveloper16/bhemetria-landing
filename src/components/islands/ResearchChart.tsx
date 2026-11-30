@@ -46,7 +46,17 @@ function buildConfig(spec: ChartSpec) {
       interaction: { mode: 'nearest', intersect: false },
       plugins: {
         legend: { display: series.length > 1, position: 'top', labels: { boxWidth: 10, boxHeight: 10 } },
-        tooltip: { enabled: series.length > 0 },
+        tooltip: {
+          enabled: series.length > 0,
+          callbacks: {
+            title: (items: Array<{ dataset: { label?: string }; parsed: { x: number } }>) => {
+              const item = items[0];
+              return `${item.dataset.label ?? ''} — contact time ${item.parsed.x} min`;
+            },
+            label: (item: { dataset: { label?: string }; parsed: { y: number } }) =>
+              `${item.dataset.label ?? ''}: ${item.parsed.y}`,
+          },
+        },
       },
       scales: {
         x: {

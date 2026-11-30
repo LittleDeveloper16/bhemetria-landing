@@ -77,8 +77,8 @@ export const FIGURES: ResearchFigure[] = [
   {
     id: 'FIG. 03',
     slug: 'ftir-spectrum',
-    src: '/figures/fig-03-ftir-spectrum.png',
-    alt: 'FT-IR spectra placeholder for pure banana pseudostem, urea-modified and urea/copper-modified banana pseudostem.',
+    src: '/research/ftir-fix.jpeg',
+    alt: 'FT-IR spectra of pure banana pseudostem, urea-modified and urea/copper-modified banana pseudostem (research asset).',
     title: 'FT-IR — Functional group survey',
     method: 'FT-IR',
     methodLong: 'Fourier-transform infrared spectroscopy',
@@ -94,8 +94,8 @@ export const FIGURES: ResearchFigure[] = [
   {
     id: 'FIG. 04',
     slug: 'sem-surface',
-    src: '/figures/fig-04-sem-surface.png',
-    alt: 'SEM surface micrograph placeholder of unmodified banana pseudostem fibres.',
+    src: '/research/sem-unmodified.png',
+    alt: 'SEM surface micrograph of unmodified banana pseudostem fibres (research asset).',
     title: 'SEM — Surface morphology',
     method: 'SEM',
     methodLong: 'Scanning electron microscopy',
@@ -111,8 +111,8 @@ export const FIGURES: ResearchFigure[] = [
   {
     id: 'FIG. 05',
     slug: 'sem-cross-section',
-    src: '/figures/fig-05-sem-cross-section.png',
-    alt: 'SEM micrograph placeholder of the modified banana pseudostem after urea grafting and copper sulphate loading.',
+    src: '/research/sem-modified.png',
+    alt: 'SEM micrograph of the modified banana pseudostem after urea grafting and copper sulphate loading (research asset).',
     title: 'SEM — Cross-section',
     method: 'SEM',
     methodLong: 'Scanning electron microscopy',
@@ -128,8 +128,8 @@ export const FIGURES: ResearchFigure[] = [
   {
     id: 'FIG. 06',
     slug: 'sem-eds-map',
-    src: '/figures/fig-06-sem-eds-map.png',
-    alt: 'SEM–EDS elemental composition and mapping placeholder for the modified banana pseudostem adsorbent.',
+    src: '/research/sem-eds-team.jpeg',
+    alt: 'SEM–EDS elemental composition and mapping for the modified banana pseudostem adsorbent (research asset).',
     title: 'SEM–EDS — Elemental map set',
     method: 'SEM–EDS',
     methodLong: 'Energy-dispersive X-ray spectroscopy',
