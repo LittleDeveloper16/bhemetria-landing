@@ -136,7 +136,7 @@ export const FIGURES: ResearchFigure[] = [
     question: 'Which elements are detected, and how are they distributed across the mapped field?',
     caption:
       'EDS of the modified adsorbent shows C, O, N and Cu peaks; carbon and oxygen dominate (52.17 and 31.42 at%), nitrogen (6.35 at%) reflects the urea-grafted groups, and copper (9.06 at%) confirms that copper species remained after loading.',
-    note: 'Element channels, accelerating voltage, pixel size and quantification method must accompany the verified export.',
+    note: 'Element channels, accelerating voltage, pixel size and quantification method must accompany the export.',
     status: 'pending',
     verifiedOn: null,
     width: 1536,

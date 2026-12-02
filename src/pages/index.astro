@@ -17,7 +17,20 @@ import { PROBLEM_STATS, INNOVATION_STEPS, PROCESS_STAGES, TEAM_MEMBERS } from '.
 
 const characterizationFigures = FIGURES.filter(
   (f) => f.method === 'SEM' || f.method === 'FT-IR' || f.method === 'SEM–EDS',
-);
+).map((f) => ({
+  id: f.id,
+  slug: f.slug,
+  src: f.src,
+  alt: f.alt,
+  title: f.title,
+  method: f.method,
+  methodLong: f.methodLong,
+  question: f.question,
+  caption: f.caption,
+  note: f.note,
+  width: f.width,
+  height: f.height,
+}));
 
 ---
 

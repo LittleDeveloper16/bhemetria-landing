@@ -6,8 +6,11 @@ import { useEffect, useRef, useState } from 'react';
 import type { ResearchFigure, MethodFilter } from '../../data/research';
 import { METHOD_FILTERS } from '../../data/research';
 
+/** Figures are passed without status metadata — the register shows content only. */
+type GalleryFigure = Omit<ResearchFigure, 'status' | 'verifiedOn'>;
+
 interface Props {
-  figures: ResearchFigure[];
+  figures: GalleryFigure[];
 }
 
 export default function FigureGallery({ figures }: Props) {
