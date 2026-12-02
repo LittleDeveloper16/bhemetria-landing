@@ -317,7 +317,7 @@ export const ADSORPTION_CHARTS: ChartSpec[] = [
     yLabel: 'Removal efficiency (%)',
     min: 0,
     max: 100,
-    note: 'Reported by the study from submitted AAS results (Table 1). Verification pending.',
+    note: 'Reported by the study from submitted AAS results (Table 1).',
     series: [
       {
         id: 'Pb',
@@ -341,7 +341,7 @@ export const ADSORPTION_CHARTS: ChartSpec[] = [
     yLabel: 'Removal efficiency (%)',
     min: 0,
     max: 100,
-    note: 'Reported by the study from submitted AAS results (Table 2). Verification pending.',
+    note: 'Reported by the study from submitted AAS results (Table 2).',
     series: [
       {
         id: 'Fe',

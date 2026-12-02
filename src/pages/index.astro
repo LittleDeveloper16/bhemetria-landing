@@ -9,7 +9,6 @@ import SectionHead from '../components/SectionHead.astro';
 import IntegrityNote from '../components/IntegrityNote.astro';
 import CtaBand from '../components/CtaBand.astro';
 import ArrowLink from '../components/ArrowLink.astro';
-import StatusChip from '../components/StatusChip.astro';
 import FigureGallery from '../components/islands/FigureGallery.tsx';
 import ResearchChart from '../components/islands/ResearchChart.tsx';
 import { SITE, CTAS } from '../data/site';
@@ -20,8 +19,6 @@ const characterizationFigures = FIGURES.filter(
   (f) => f.method === 'SEM' || f.method === 'FT-IR' || f.method === 'SEM–EDS',
 );
 
-const heroFigure = FIGURES.find((f) => f.slug === 'sem-surface');
-const heroStatus = heroFigure?.status ?? 'pending';
 ---
 
 <BaseLayout
@@ -67,10 +64,6 @@ const heroStatus = heroFigure?.status ?? 'pending';
               <p class="label mt-1.5 text-muted">Evidence plates</p>
             </div>
             <div>
-              <p class="mono text-[1.35rem] leading-none text-pending">{String(FIGURE_STATS.verified).padStart(2, '0')}</p>
-              <p class="label mt-1.5 text-muted">Verified</p>
-            </div>
-            <div>
               <p class="mono text-[1.35rem] leading-none text-ink">{String(Object.keys(ADSORPTION_SERIES).length).padStart(2, '0')}</p>
               <p class="label mt-1.5 text-muted">Reported metals</p>
             </div>
@@ -90,7 +83,6 @@ const heroStatus = heroFigure?.status ?? 'pending';
                 <p class="font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-muted">
                   Plate {String(4).padStart(2, '0')} / surface
                 </p>
-                <StatusChip status={heroStatus} label="Pending" />
               </div>
               <div class="p-3">
                 <div class="plate-frame reg-marks overflow-hidden border border-line">
@@ -111,14 +103,6 @@ const heroStatus = heroFigure?.status ?? 'pending';
                   <dt class="label text-muted">Method</dt>
                   <dd class="mono text-[0.625rem] text-ink">SEM</dd>
                 </div>
-                <div class="flex items-baseline justify-between gap-4 py-2.5">
-                  <dt class="label text-muted">Acquisition</dt>
-                  <dd class="mono text-[0.625rem] text-pending">Pending</dd>
-                </div>
-                <div class="flex items-baseline justify-between gap-4 py-2.5">
-                  <dt class="label text-muted">Interpretation</dt>
-                  <dd class="mono text-[0.625rem] text-pending">Withheld</dd>
-                </div>
               </dl>
               <a
                 href="#research"
@@ -131,7 +115,7 @@ const heroStatus = heroFigure?.status ?? 'pending';
 
             <p class="mt-3 flex items-start gap-2 font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.06em] text-muted">
               <Icon name="info" size={12} class="mt-0.5 shrink-0" />
-              Instrument export supplied — pending verification sign-off before publication.
+              SEM surface micrograph supplied by the research team.
             </p>
           </div>
         </div>
@@ -245,9 +229,6 @@ const heroStatus = heroFigure?.status ?? 'pending';
               carbon, whose price limits large-scale use. Untreated fibres underperform because too
               few effective binding sites face the solution, which is why surface chemistry matters.
             </p>
-            <div class="mt-4">
-              <StatusChip status="pending" label="Reported in submitted paper" />
-            </div>
           </div>
         </div>
       </div>
@@ -377,7 +358,7 @@ const heroStatus = heroFigure?.status ?? 'pending';
         index="06"
         kicker="Research Results"
         title="What the experiments reported."
-        lead="Adsorption, characterisation and antibacterial evaluation — each with the submitted data, clearly labelled as pending verification."
+        lead="Adsorption, characterisation and antibacterial evaluation — each shown with the data reported in the submitted paper."
         linkLabel="See the innovation"
         linkHref="#innovation"
       />
@@ -394,7 +375,7 @@ const heroStatus = heroFigure?.status ?? 'pending';
           </div>
           <div class="lg:col-span-5 lg:text-right">
             <IntegrityNote title="Reported data" compact>
-              Values are transcribed from the submitted paper and are pending internal review.
+              Values are transcribed from the submitted paper (BHEMETRIA_I2ASPO.docx).
             </IntegrityNote>
           </div>
         </div>
@@ -512,9 +493,9 @@ const heroStatus = heroFigure?.status ?? 'pending';
           <div>
             <p class="kicker">Integrity</p>
             <p class="mt-4 max-w-[52ch] text-[0.9375rem] leading-relaxed text-ink-soft">
-              Reported values are transcribed from the submitted paper and are pending internal
-              review. The study reports a discrepancy between the lead residual recorded in prose
-              and in the submitted table; it is flagged for clarification.
+              Reported values are transcribed from the submitted paper. The study itself reports a
+              discrepancy between the lead residual recorded in prose and the value in the submitted
+              table; both are reproduced as written.
             </p>
           </div>
         </div>
@@ -538,8 +519,8 @@ const heroStatus = heroFigure?.status ?? 'pending';
 
         <div class="mt-8">
           <IntegrityNote title="Characterisation integrity" compact>
-            Band assignments and SEM interpretations remain conditional until each figure is verified
-            against the raw export, method metadata and reviewer sign-off.
+            Band assignments and SEM interpretations are those reported in the submitted paper
+            (BHEMETRIA_I2ASPO.docx).
           </IntegrityNote>
         </div>
       </div>

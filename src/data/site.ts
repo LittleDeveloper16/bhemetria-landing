@@ -1,6 +1,6 @@
 /**
  * Global site configuration.
- * Change brand details, navigation, contact and dossier status here.
+ * Change brand details, navigation and contact details here.
  */
 
 export const SITE = {
@@ -19,11 +19,6 @@ export const SITE = {
   /** TODO: replace with the school / institution once confirmed. */
   institution: 'MTs Kafila International Islamic School Jakarta',
   location: 'Jakarta, Indonesia',
-  status: {
-    label: 'Dossier in preparation',
-    detail: 'Research figures pending verification',
-    tone: 'pending' as const,
-  },
   social: {
     instagram: '',
     linkedin: '',

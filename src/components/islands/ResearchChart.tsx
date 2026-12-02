@@ -2,8 +2,8 @@
  * ResearchChart — Chart.js island.
  *
  * Renders one chart from a serializable `charts` array received from Astro.
- * Charts without verified points render the honest empty frame with a
- * "NO VERIFIED DATASET" watermark; charts with transcribed result points
+ * Charts without plotted points render the honest empty frame with a
+ * "NO DATA PLOTTED" watermark; charts with transcribed result points
  * (removal efficiency, residual concentration) plot them directly.
  * Chart.js is loaded lazily, only when the island becomes visible, keeping the
  * rest of the site JavaScript-free.
@@ -97,7 +97,7 @@ function buildConfig(spec: ChartSpec) {
         ? []
         : [
             {
-              id: 'noVerifiedData',
+              id: 'noDataPlotted',
               afterDraw(chart: {
                 ctx: CanvasRenderingContext2D;
                 chartArea: { left: number; right: number; top: number; bottom: number };
@@ -111,10 +111,10 @@ function buildConfig(spec: ChartSpec) {
                 ctx.textBaseline = 'middle';
                 ctx.fillStyle = '#c3c8b6';
                 ctx.font = `500 11px ${MONO}`;
-                ctx.fillText('NO VERIFIED DATASET', x, y - 8);
+                ctx.fillText('NO DATA PLOTTED', x, y - 8);
                 ctx.fillStyle = '#dde1d6';
                 ctx.font = `9px ${MONO}`;
-                ctx.fillText('PLOT RENDERS WHEN VERIFIED DATA IS SUPPLIED', x, y + 12);
+                ctx.fillText('PLOT RENDERS WHEN DATA IS SUPPLIED', x, y + 12);
                 ctx.restore();
               },
             },
@@ -150,7 +150,7 @@ export default function ResearchChart({ charts }: { charts?: ChartSpec[] }) {
     };
   }, [spec]);
 
-  const pending = spec.series.length === 0;
+  const isEmpty = spec.series.length === 0;
 
   return (
     <div className="border border-line bg-paper-raised">
@@ -180,8 +180,8 @@ export default function ResearchChart({ charts }: { charts?: ChartSpec[] }) {
           })}
         </div>
         <div className="flex items-center gap-2 border-t border-line px-4 py-3 sm:border-l sm:border-t-0">
-          <span className="h-1.5 w-1.5 rounded-full bg-pending" aria-hidden="true" />
-          <span className="font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-pending">
+          <span className="h-1.5 w-1.5 rounded-full bg-forest-700" aria-hidden="true" />
+          <span className="font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-muted">
             {spec.series.length} plotted series
           </span>
         </div>
@@ -202,9 +202,9 @@ export default function ResearchChart({ charts }: { charts?: ChartSpec[] }) {
             <canvas
               ref={canvasRef}
               role="img"
-              aria-label={`${spec.title}. ${spec.series.length > 0 ? `${spec.series.length} plotted series from submitted paper data.` : 'No verified dataset is available, so the chart is empty.'}`}
+              aria-label={`${spec.title}. ${spec.series.length > 0 ? `${spec.series.length} plotted series from submitted paper data.` : 'No dataset is available, so the chart is empty.'}`}
             >
-              {spec.title}. {spec.series.length > 0 ? `${spec.series.length} plotted series from submitted paper data.` : 'No verified dataset is available, so the chart is empty.'}
+              {spec.title}. {spec.series.length > 0 ? `${spec.series.length} plotted series from submitted paper data.` : 'No dataset is available, so the chart is empty.'}
             </canvas>
           </div>
         </div>
@@ -212,15 +212,15 @@ export default function ResearchChart({ charts }: { charts?: ChartSpec[] }) {
         <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <p className="max-w-[52ch] text-[0.75rem] leading-relaxed text-ink-soft">{spec.note}</p>
           <p className="shrink-0 font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.08em] text-muted">
-            {pending
-              ? 'Axes without verified scale'
+            {isEmpty
+              ? 'Axes without plotted values'
               : 'Axes scaled to plotted values'}
           </p>
         </div>
 
         <p className="sr-only" aria-live="polite">
-          {pending
-            ? `${spec.title} selected. No verified data points.`
+          {isEmpty
+            ? `${spec.title} selected. No data points plotted.`
             : `${spec.title} selected. ${spec.series.length} plotted series.`}
         </p>
       </div>

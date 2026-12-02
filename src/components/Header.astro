@@ -24,11 +24,6 @@ const isActive = (href: string) => (href.startsWith('#') ? sectionId === href.sl
       <p class="hidden font-mono text-[0.5625rem] uppercase tracking-[0.14em] text-sage-300 sm:block">
         Edition {SITE.edition} <span class="text-sage-600">·</span> {SITE.programme}
       </p>
-      <p class="flex items-center gap-1.5 font-mono text-[0.5625rem] uppercase tracking-[0.12em] text-lime-300">
-        <span class="dot bg-lime-300"></span>
-        <span class="hidden sm:inline">{SITE.status.detail}</span>
-        <span class="sm:hidden">Figures pending</span>
-      </p>
     </div>
   </div>
 </div>
@@ -106,9 +101,6 @@ const isActive = (href: string) => (href.startsWith('#') ? sectionId === href.sl
               }
             </ul>
           </nav>
-          <p class="border-t border-line px-4 py-3 font-mono text-[0.5625rem] uppercase leading-relaxed tracking-[0.08em] text-pending">
-            Dossier status: figures pending verification
-          </p>
         </div>
       </details>
     </div>
