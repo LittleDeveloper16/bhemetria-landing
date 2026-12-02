@@ -522,7 +522,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     name: 'Shaquelle Ayyaaah Arrasy',
-    role: 'Main Experimenter',
+    role: 'Experimenter',
     affiliation: 'MTs Kafila International Islamic School Jakarta',
   },
 ];
