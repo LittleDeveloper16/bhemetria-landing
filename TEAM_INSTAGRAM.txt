@@ -1,0 +1,21 @@
+# TAUTAN INSTAGRAM ANGGOTA TIM — BHEMETRIA Research
+# -------------------------------------------------
+# Isi MANUAL kolom setelah tanda "|" dengan link akun Instagram masing-masing
+# anggota tim, lalu simpan file ini.
+#
+# Format per baris:
+#   Nama | https://www.instagram.com/username
+#
+# Aturan:
+#   - Kosongkan bila seseorang belum punya akun — jangan mengarang username.
+#   - Baris yang diawali # adalah komentar, boleh diabaikan.
+#   - Urutan nama mengikuti tampilan di section Team pada website.
+
+Arifudin Zulzadani, S.Pd. |
+Octaviano Hartanto, S.Pd., M.Si. |
+Hafizh Nur Muttaqy |
+Fayyadzh Ziqri Nur Rohim |
+Muhammad Ilham |
+Muhammad Nabil Al Hamdi |
+Muhammad Zafran Alwy |
+Shaquelle Ayyaaah Arrasy |

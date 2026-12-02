@@ -496,6 +496,16 @@ export interface TeamMember {
 /** Research team compiled in the submitted paper (Ch. front matter). */
 export const TEAM_MEMBERS: TeamMember[] = [
   {
+    name: 'Arifudin Zulzadani, S.Pd.',
+    role: 'Supervisor',
+    affiliation: 'MTs Kafila International Islamic School Jakarta',
+  },
+  {
+    name: 'Octaviano Hartanto, S.Pd., M.Si.',
+    role: 'Supervisor',
+    affiliation: 'MTs Kafila International Islamic School Jakarta',
+  },
+  {
     name: 'Hafizh Nur Muttaqy',
     role: 'Research Leader',
     affiliation: 'MTs Kafila International Islamic School Jakarta',
