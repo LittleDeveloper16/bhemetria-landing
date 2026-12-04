@@ -625,6 +625,19 @@ const characterizationFigures = FIGURES.filter(
                     {member.role}
                   </p>
                   <p class="mt-2 text-[0.8125rem] leading-relaxed text-ink-soft">{member.affiliation}</p>
+                  {
+                    member.instagram && (
+                      <a
+                        href={member.instagram}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="mt-3 inline-flex items-center gap-1.5 font-mono text-[0.5625rem] uppercase tracking-[0.1em] text-forest-700 transition-colors hover:text-lime-300"
+                      >
+                        <Icon name="instagram" size={13} />
+                        Instagram
+                      </a>
+                    )
+                  }
                 </li>
               ))
             }

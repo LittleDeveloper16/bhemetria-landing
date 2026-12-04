@@ -491,6 +491,8 @@ export interface TeamMember {
   role: string;
   affiliation: string;
   status?: string;
+  /** Instagram profile URL — omit when the member has no account (see TEAM_INSTAGRAM.txt). */
+  instagram?: string;
 }
 
 /** Research team compiled in the submitted paper (Ch. front matter). */
@@ -499,41 +501,49 @@ export const TEAM_MEMBERS: TeamMember[] = [
     name: 'Arifudin Zulzadani, S.Pd.',
     role: 'Supervisor',
     affiliation: 'MTs Kafila International Islamic School Jakarta',
+    instagram: 'https://www.instagram.com/arizul_zadani/',
   },
   {
     name: 'Octaviano Hartanto, S.Pd., M.Si.',
     role: 'Supervisor',
     affiliation: 'MTs Kafila International Islamic School Jakarta',
+    instagram: 'https://www.instagram.com/octaviano_hartanto/',
   },
   {
     name: 'Hafizh Nur Muttaqy',
     role: 'Research Leader',
     affiliation: 'MTs Kafila International Islamic School Jakarta',
+    instagram: 'https://www.instagram.com/fishnoor13.png/',
   },
   {
     name: 'Fayyadzh Ziqri Nur Rohim',
     role: 'Creative Crew',
     affiliation: 'MTs Kafila International Islamic School Jakarta',
+    instagram: 'https://www.instagram.com/fayyadh.nra/',
   },
   {
     name: 'Muhammad Ilham',
     role: 'Data Processor',
     affiliation: 'MTs Kafila International Islamic School Jakarta',
+    instagram: 'https://www.instagram.com/hamzz_____27',
   },
   {
     name: 'Muhammad Nabil Al Hamdi',
     role: 'Creative Crew',
     affiliation: 'MTs Kafila International Islamic School Jakarta',
+    instagram: 'https://www.instagram.com/nabil.alhamdi/',
   },
   {
     name: 'Muhammad Zafran Alwy',
     role: 'Vice Leader',
     affiliation: 'MTs Kafila International Islamic School Jakarta',
+    instagram: 'https://www.instagram.com/zaa_afff/',
   },
   {
     name: 'Shaquelle Ayyaaah Arrasy',
     role: 'Experimenter',
     affiliation: 'MTs Kafila International Islamic School Jakarta',
+    /* no Instagram account — see TEAM_INSTAGRAM.txt ("-") */
   },
 ];
 

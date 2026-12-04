@@ -11,11 +11,11 @@
 #   - Baris yang diawali # adalah komentar, boleh diabaikan.
 #   - Urutan nama mengikuti tampilan di section Team pada website.
 
-Arifudin Zulzadani, S.Pd. |
-Octaviano Hartanto, S.Pd., M.Si. |
-Hafizh Nur Muttaqy |
-Fayyadzh Ziqri Nur Rohim |
-Muhammad Ilham |
-Muhammad Nabil Al Hamdi |
-Muhammad Zafran Alwy |
-Shaquelle Ayyaaah Arrasy |
+Arifudin Zulzadani, S.Pd. |https://www.instagram.com/arizul_zadani/
+Octaviano Hartanto, S.Pd., M.Si. |https://www.instagram.com/octaviano_hartanto/
+Hafizh Nur Muttaqy |https://www.instagram.com/fishnoor13.png/
+Fayyadzh Ziqri Nur Rohim |https://www.instagram.com/fayyadh.nra/
+Muhammad Ilham |https://www.instagram.com/hamzz_____27
+Muhammad Nabil Al Hamdi |https://www.instagram.com/nabil.alhamdi/
+Muhammad Zafran Alwy |https://www.instagram.com/zaa_afff/
+Shaquelle Ayyaaah Arrasy |-
