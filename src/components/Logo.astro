@@ -24,19 +24,21 @@ const LOGO_WIDTH = Math.round(LOGO_HEIGHT * LOGO_ASPECT * 10) / 10;
 <Tag
   {...(linked ? { href: '/' } : {})}
   class:list={[
-    'group inline-flex items-center gap-2.5 leading-none',
+    'group inline-flex max-w-full min-w-0 items-center gap-2.5 leading-none',
     linked && 'transition-opacity hover:opacity-80',
     className,
   ]}
   aria-label={linked ? 'BHEMETRIA Research — home' : undefined}
 >
+  <!-- max-w-full keeps the wordmark inside its column/row on narrow screens
+       (the intrinsic 3.6:1 lockup would otherwise widen the document). -->
   <img
     src={LOGO_SRC}
     width={LOGO_WIDTH}
     height={LOGO_HEIGHT}
     alt="BHEMETRIA Research"
     aria-hidden="true"
-    class="shrink-0 select-none"
+    class="h-auto max-w-full select-none"
     loading="eager"
   />
 </Tag>
